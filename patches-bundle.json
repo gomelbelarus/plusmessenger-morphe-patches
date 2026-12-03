@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-03T20:57:06",
-  "description": "## [1.1.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-03)\n\n### ✨ New Features\n\n* Author «Айфона нет» (4PDA), Telegram t.me/DroidModded, source icon ([bb894f4](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/bb894f418663e47fba8b9a914c19caa00d56d2e8))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-03T21:34:01",
+  "description": "## [1.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-03)\n\n### ✨ New Features\n\n* Compress graphics, remove Plus channel link, DroidModded support link, themes house ad, blue theme color; Anti-delete author EgorKon ([3c97885](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/3c978856e034cf5a35761024c6e7155ea6759295))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
