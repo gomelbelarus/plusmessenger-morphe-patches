@@ -1,0 +1,25 @@
+# Patches
+
+> Generated from `patches-list.json` — **v1.0.0** (`main`) · **11 patches** across **1 app** · back to [README](README.md)
+
+---
+
+## Plus Messenger (org.telegram.plus)
+
+**Supported versions:** `13.4.3.0`
+
+| Patch | Details |
+|---|---|
+| **Allow copying** | Разрешает копирование, сохранение и пересылку в защищённых чатах/каналах и в личных и секретных чатах (игнорирует noforwards и запрет копирования). |
+| **Allow screenshots** | Разрешает скриншоты и запись экрана везде: снимает FLAG_SECURE со всех окон (секретные чаты, исчезающие медиа, защищённые каналы, пароль и т.д.). |
+| **Anti-delete** | Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. |
+| **App name Telegram** | Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram». |
+| **Clean AndroidManifest** | Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. |
+| **Disable self-destruct timer** | Исчезающие (одноразовые / с таймером) фото и видео открываются как обычные медиа: без размытия, без SecretMediaViewer и без запуска таймера самоуничтожения. |
+| **Hide proxy sponsor** | Убирает спонсорский канал, который закрепляет прокси (promo data). |
+| **Hide sponsored messages** | Убирает рекламные (спонсорские) посты в каналах и ботах. |
+| **Hide themes app prompt** | Убирает предложение установить приложение тем Plus Messenger (диалог при запуске и баннер в списке чатов). |
+| **Hide video ads** | Убирает рекламу в видео. |
+| **Replace resources** | Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. |
+
+---
