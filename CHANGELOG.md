@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-03)
+
+### ✨ New Features
+
+* Author «Айфона нет» (4PDA), Telegram t.me/DroidModded, source icon ([bb894f4](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/bb894f418663e47fba8b9a914c19caa00d56d2e8))
+
 ## 1.0.0 (2026-12-03)
 
 ### ✨ New Features

@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "Allow copying",
-      "description": "Разрешает копирование, сохранение и пересылку в защищённых чатах/каналах и в личных и секретных чатах (игнорирует noforwards и запрет копирования).",
+      "description": "Разрешает копирование, сохранение и пересылку в защищённых чатах/каналах и в личных и секретных чатах (игнорирует noforwards и запрет копирования). Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -38,7 +38,7 @@
     },
     {
       "name": "Allow screenshots",
-      "description": "Разрешает скриншоты и запись экрана везде: снимает FLAG_SECURE со всех окон (секретные чаты, исчезающие медиа, защищённые каналы, пароль и т.д.).",
+      "description": "Разрешает скриншоты и запись экрана везде: снимает FLAG_SECURE со всех окон (секретные чаты, исчезающие медиа, защищённые каналы, пароль и т.д.). Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -72,7 +72,7 @@
     },
     {
       "name": "Anti-delete",
-      "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно.",
+      "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -106,7 +106,7 @@
     },
     {
       "name": "App name Telegram",
-      "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram».",
+      "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram». Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -140,7 +140,7 @@
     },
     {
       "name": "Clean AndroidManifest",
-      "description": "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте.",
+      "description": "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -174,7 +174,7 @@
     },
     {
       "name": "Disable self-destruct timer",
-      "description": "Исчезающие (одноразовые / с таймером) фото и видео открываются как обычные медиа: без размытия, без SecretMediaViewer и без запуска таймера самоуничтожения.",
+      "description": "Исчезающие (одноразовые / с таймером) фото и видео открываются как обычные медиа: без размытия, без SecretMediaViewer и без запуска таймера самоуничтожения. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -208,7 +208,7 @@
     },
     {
       "name": "Hide proxy sponsor",
-      "description": "Убирает спонсорский канал, который закрепляет прокси (promo data).",
+      "description": "Убирает спонсорский канал, который закрепляет прокси (promo data). Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -242,7 +242,7 @@
     },
     {
       "name": "Hide sponsored messages",
-      "description": "Убирает рекламные (спонсорские) посты в каналах и ботах.",
+      "description": "Убирает рекламные (спонсорские) посты в каналах и ботах. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -276,7 +276,7 @@
     },
     {
       "name": "Hide themes app prompt",
-      "description": "Убирает предложение установить приложение тем Plus Messenger (диалог при запуске и баннер в списке чатов).",
+      "description": "Убирает предложение установить приложение тем Plus Messenger (диалог при запуске и баннер в списке чатов). Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -310,7 +310,7 @@
     },
     {
       "name": "Hide video ads",
-      "description": "Убирает рекламу в видео.",
+      "description": "Убирает рекламу в видео. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -344,7 +344,7 @@
     },
     {
       "name": "Replace resources",
-      "description": "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex.",
+      "description": "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA).",
       "default": true,
       "category": null,
       "compatiblePackages": [
