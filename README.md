@@ -1,0 +1,95 @@
+# Plus Messenger — Morphe patches (личное использование)
+
+## Подключить в Morphe Manager как источник
+
+1. Откройте **Morphe Manager**, перейдите в **Патчи / Источники**, нажмите **+** и выберите **Добавить источник**.
+2. Вставьте адрес репозитория: `https://github.com/gomelbelarus/plusmessenger-morphe-patches`
+3. Либо нажмите кнопку (на телефоне):
+
+<a href="https://morphe.software/add-source?github=gomelbelarus/plusmessenger-morphe-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
+Morphe Manager сам скачивает последний релиз (`patches-*.mpp`) и сообщает об обновлениях.
+Новые релизы собираются автоматически через GitHub Actions (`release.yml`) при каждом коммите
+`feat:` или `fix:` в ветку `main`.
+
+## Список патчей (генерируется автоматически)
+
+<!-- PATCHES_START -->
+<!-- PATCHES_END -->
+
+
+Патчи для **Plus Messenger** (`org.telegram.plus`) под Morphe (morphe-patcher 2.8.2,
+gradle-плагин `app.morphe.patches` 2.1.2). Написаны по присланному smali (AntiDelete — v10.5).
+Все места в коде находятся **фингерпринтами** (по TL-классам, строкам и сигнатурам), а не по
+обфусцированным именам вроде `co8`/`qq8`, поэтому есть шанс, что патчи переживут обновления.
+
+## Патчи
+
+| Патч | Что делает | Где (в присланной сборке) |
+|---|---|---|
+| **Hide sponsored messages** | Нет рекламных постов в каналах и ботах | `co8.f2(J)` (`TL_messages_getSponsoredMessages`) → `null`; `sz8.e1(I)` (`TL_feed_getSponsoredMessages`) → `return` |
+| **Hide proxy sponsor** | Нет закреплённого канала-спонсора прокси | `co8.W(Z)` (`TL_help_getPromoData`) → `return` |
+| **Hide video ads** | Нет рекламы в видео | `VideoAds.load()` → `return` |
+| **Allow screenshots** | Скриншоты и запись экрана везде | Все вызовы `Window.addFlags`/`setFlags`, `SurfaceView.setSecure` и записи в `WindowManager.LayoutParams.flags` идут через `SecureHelper`, который убирает `FLAG_SECURE` (0x2000) |
+| **Disable self-destruct timer** | Исчезающие фото/видео открываются как обычные, без размытия и таймера | `MessageObject.isSecretMedia()` (`if8.p4`) и `needDrawBluredPreview()` (`if8.t5`) → `false` |
+| **Allow copying** | Копирование, сохранение и пересылка в защищённых чатах, а также в личных и секретных чатах | Все чтения `noforwards`, `noforwards_my_enabled`, `noforwards_peer_enabled` → `false`; в `ChatActivity.createMenu` (`d72.A6`) секретный чат считается обычным |
+| **Hide themes app prompt** | Нет предложения установить Plus Messenger Themes | В `x24.run()` проверки `disableCheckForThemes`/`…Local` (`j0a.n3`/`o3`) заменены на `true`; баннер `j0a.E()` → `false` |
+| **Clean AndroidManifest** | Убирает `AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`/`AD_ID`/`TOPICS`, `<uses-library android.ext.adservices>`; меняет `AIzaSyDn35…` на `AIzaSyBAZZ…` | `AndroidManifest.xml` |
+| **Anti-delete** | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt` | ШАГ 1: класс `AntiDeleteHelper` дословно из txt. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
+| **App name Telegram** | Имя приложения «Plus» / «Plus Messenger» → «Telegram» | `string/ShortAppName`, `string/AppName` |
+| **Replace resources** | Заменяет файлы из `Resources.zip` (лишние варианты тех же drawable/mipmap других плотностей удаляются, чтобы не перекрывать новые) (262 файла: иконки `mipmap-*`, `drawable*`, `values/colors.xml`, `assets/localization_ru.bin`, `assets/audience_network.dex`) | `patches/src/main/resources/plus-resources/` |
+
+Anti-delete сделан **ровно по инструкции**: smali класса не менялся (`patches/src/main/smali/AntiDeleteHelper.smali`),
+вставки шагов 2–4 те же, что в txt. Методы ищутся по тем же условиям, что и в регулярках.
+Шаг 4 применяется ко всем совпадениям, как «Заменить всё» в MT Manager. В этой сборке совпадение одно.
+Лимит 3000 ID (`0xbb8`): чтобы его изменить, поправьте smali и пересоберите dex (см. ниже).
+
+## Сборка `.mpp`
+
+Нужны JDK 17+ и GitHub-токен (classic PAT с правом `read:packages`), потому что плагин Morphe
+лежит в GitHub Packages.
+
+1. Добавьте в `~/.gradle/gradle.properties`:
+   ```properties
+   gpr.user=ВАШ_GITHUB_ЛОГИН
+   gpr.key=ghp_ВАШ_ТОКЕН
+   ```
+   Можно вместо этого задать переменные окружения `GITHUB_ACTOR` / `GITHUB_TOKEN`.
+2. Соберите:
+   ```bash
+   ./gradlew buildAndroid
+   ```
+3. Готовый файл: `patches/build/libs/patches-1.0.0.mpp`.
+
+## Применение
+
+* **Morphe Manager:** «Источники патчей» → добавить локальный файл `.mpp` → выбрать APK
+  Plus Messenger → включить нужные патчи → Patch.
+* **Morphe CLI:**
+  ```bash
+  java -jar morphe-cli.jar patch -p patches-1.0.0.mpp plus-messenger.apk
+  ```
+
+Все патчи включены по умолчанию, и любой можно выключить отдельно.
+
+## Вспомогательный dex
+
+`patches/src/main/resources/extensions/plus-helpers.dex` собран из
+`patches/src/main/smali/AntiDeleteHelper.smali` (дословно из txt) и `SecureHelper.smali`.
+Чтобы пересобрать его после правок:
+```bash
+SMALI_JAR=/путь/к/smali-2.5.2.jar sh patches/src/main/smali/build-helpers-dex.sh
+```
+
+## Возможные проблемы
+
+* Если после обновления Plus Messenger патч падает с `PatchException` или с ошибкой фингерпринта,
+  значит, код в этом месте изменился. Пришлите новый smali, и я поправлю.
+* «Allow copying» в секретных чатах показывает полное меню, как в обычном чате. Пункты, которые
+  в секретном чате не имеют смысла (например, «Закрепить»), могут не работать.
+* Проверено: Plus Messenger **13.4.3.0 (22791)**, `plus-armStandalone`, пакет `org.telegram.plus`, Morphe Desktop 2.6.3.
+  Применились все 11 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+* Пропатченный APK подписан ключом `plus-signing.keystore`. Для обновлений подписывайте тем же ключом,
+  иначе придётся снова удалять приложение.
