@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -30,7 +33,7 @@ private const val ENCRYPTED_CHAT = "Lorg/telegram/tgnet/TLRPC\$EncryptedChat;"
 val allowCopyingPatch = patch(
     name = "Allow copying",
     description = "Разрешает копирование, сохранение и пересылку в защищённых чатах/каналах " +
-            "и в личных и секретных чатах (игнорирует noforwards и запрет копирования).",
+            "и в личных и секретных чатах (игнорирует noforwards и запрет копирования). Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

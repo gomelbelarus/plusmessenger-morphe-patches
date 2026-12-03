@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.shared
 
 import app.morphe.patcher.patch.ApkFileType

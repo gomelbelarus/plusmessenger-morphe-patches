@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -49,7 +52,7 @@ private fun Instruction.isLayoutParamsFlagsWrite(): Boolean {
 val allowScreenshotsPatch = patch(
     name = "Allow screenshots",
     description = "Разрешает скриншоты и запись экрана везде: снимает FLAG_SECURE со всех окон " +
-            "(секретные чаты, исчезающие медиа, защищённые каналы, пароль и т.д.).",
+            "(секретные чаты, исчезающие медиа, защищённые каналы, пароль и т.д.). Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

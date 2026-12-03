@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.themes
 
 import app.morphe.patcher.Fingerprint
@@ -44,7 +47,7 @@ internal object ThemesCheckFingerprint : Fingerprint(
 val hideThemesPromptPatch = patch(
     name = "Hide themes app prompt",
     description = "Убирает предложение установить приложение тем Plus Messenger " +
-            "(диалог при запуске и баннер в списке чатов).",
+            "(диалог при запуске и баннер в списке чатов). Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

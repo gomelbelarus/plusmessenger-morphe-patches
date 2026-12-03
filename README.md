@@ -1,4 +1,6 @@
-# Plus Messenger — Morphe patches (личное использование)
+# Plus Messenger — Morphe patches by «Айфона нет»
+
+**Автор:** Айфона нет · [профиль на 4PDA](https://4pda.to/forum/index.php?showuser=1696789) · Telegram: [@DroidModded](https://t.me/DroidModded)
 
 ## Подключить в Morphe Manager как источник
 

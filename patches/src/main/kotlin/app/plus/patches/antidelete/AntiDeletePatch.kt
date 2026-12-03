@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.antidelete
 
 import app.morphe.patcher.Fingerprint
@@ -88,7 +91,7 @@ val antiDeletePatch = patch(
     name = "Anti-delete",
     description = "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником " +
             "сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. " +
-            "Собственное удаление работает как обычно.",
+            "Собственное удаление работает как обычно. Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

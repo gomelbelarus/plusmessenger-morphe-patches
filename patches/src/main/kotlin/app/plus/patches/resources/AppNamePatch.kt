@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.resources
 
 import app.morphe.patcher.patch.patch
@@ -9,7 +12,7 @@ private const val APP_NAME = "Telegram"
 @Suppress("unused")
 val appNamePatch = patch(
     name = "App name Telegram",
-    description = "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram».",
+    description = "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram». Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

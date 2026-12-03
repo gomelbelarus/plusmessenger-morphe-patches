@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.ads
 
 import app.morphe.patcher.patch.patch
@@ -7,7 +10,7 @@ import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
 @Suppress("unused")
 val hideSponsoredMessagesPatch = patch(
     name = "Hide sponsored messages",
-    description = "Убирает рекламные (спонсорские) посты в каналах и ботах.",
+    description = "Убирает рекламные (спонсорские) посты в каналах и ботах. Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
@@ -24,7 +27,7 @@ val hideSponsoredMessagesPatch = patch(
 @Suppress("unused")
 val hideProxySponsorPatch = patch(
     name = "Hide proxy sponsor",
-    description = "Убирает спонсорский канал, который закрепляет прокси (promo data).",
+    description = "Убирает спонсорский канал, который закрепляет прокси (promo data). Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
@@ -37,7 +40,7 @@ val hideProxySponsorPatch = patch(
 @Suppress("unused")
 val hideVideoAdsPatch = patch(
     name = "Hide video ads",
-    description = "Убирает рекламу в видео.",
+    description = "Убирает рекламу в видео. Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

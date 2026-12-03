@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.resources
 
 import app.morphe.patcher.patch.PatchException
@@ -27,7 +30,7 @@ private fun parseResPath(path: String): ResPath? {
 val replaceResourcesPatch = patch(
     name = "Replace resources",
     description = "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, " +
-            "colors.xml, assets/localization_ru.bin и assets/audience_network.dex.",
+            "colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)

@@ -1,3 +1,6 @@
+// Plus Messenger Morphe patches — автор: Айфона нет
+// 4PDA: https://4pda.to/forum/index.php?showuser=1696789 · Telegram: https://t.me/DroidModded
+
 package app.plus.patches.manifest
 
 import app.morphe.patcher.patch.document
@@ -26,7 +29,7 @@ private fun org.w3c.dom.Document.elements(tag: String): List<Element> {
 val removeAdPermissionsPatch = patch(
     name = "Clean AndroidManifest",
     description = "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку " +
-            "android.ext.adservices и заменяет API-ключ Google в манифесте.",
+            "android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
