@@ -57,6 +57,7 @@ gradle-плагин `app.morphe.patches` 2.1.2). Написаны по прис�
 | **Support link DroidModded** | Ссылка на группу Plus → `https://t.me/DroidModded` | `org.telegram.messenger.a`: `https://t.me/+uufT4kle-OU0ZTJk` |
 | **Remove themes house ad** | Реклама приложения тем | `op2.onClick`: `OnHouseNativeAdClicked` → `""`, ссылка Google Play и `es.rafalense.telegram.themes` → `""`, обработчик сразу выходит |
 | **Theme editor blue color** | Подсказка цвета в редакторе темы | `Components/i0`: `FF009688` → `FF2196F3` |
+| **Удаление мусорных файлов** | Удаляет из APK папки `kotlin/`, `com/`, `fabric/`, `META-INF/`, `okhttp3/`, `org/`, `assets/dexopt/` и служебные файлы в корне (`*.properties`, `*.proto`, `*.txt`, `*.lst`, `*.level`, `*.bin`: `builddef.lst`, `version.txt`, `DebugProbesKt.bin`, `client_analytics.proto`, `car-app-api.level` и т.д.). Чтобы Markdown не упал без `entities.properties`, в commonmark (`nh6.<clinit>`) добавлена проверка на `null` | корень APK |
 
 Anti-delete сделан **ровно по инструкции**: smali класса не менялся (`patches/src/main/smali/AntiDeleteHelper.smali`),
 вставки шагов 2–4 те же, что в txt. Методы ищутся по тем же условиям, что и в регулярках.
@@ -107,6 +108,10 @@ SMALI_JAR=/путь/к/smali-2.5.2.jar sh patches/src/main/smali/build-helpers-d
 * «Allow copying» в секретных чатах показывает полное меню, как в обычном чате. Пункты, которые
   в секретном чате не имеют смысла (например, «Закрепить»), могут не работать.
 * Проверено: Plus Messenger **13.4.3.0 (22791)**, `plus-armStandalone`, пакет `org.telegram.plus`, Morphe Desktop 2.6.3.
-  Применились все 16 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+  Применились все 17 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+* «Удаление мусорных файлов»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp (приложение
+  cookie не использует), а без `car-app-api.level` может не работать Android Auto. `assets/dexopt/` (baseline-профиль)
+  новые версии патчера Morphe создают заново для пропатченных dex уже после всех патчей, поэтому
+  в таких сборках он может остаться. Это ускоряет первый запуск и не мешает работе.
 * Пропатченный APK подписан ключом `plus-signing.keystore`. Для обновлений подписывайте тем же ключом,
   иначе придётся снова удалять приложение.
