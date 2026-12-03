@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.1** (`main`) · **16 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **17 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -26,5 +26,6 @@
 | **Replace resources** | Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA). |
 | **Support link DroidModded** | Заменяет ссылку на группу Plus (https://t.me/+uufT4kle-OU0ZTJk) на https://t.me/DroidModded. Автор: Айфона нет (4PDA). |
 | **Theme editor blue color** | Подсказка HEX-цвета в редакторе темы (i0): FF009688 (зелёный Plus) → FF2196F3 (синий). Автор: Айфона нет (4PDA). |
+| **Удаление мусорных файлов** | Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt и служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.). Автор: Айфона нет (4PDA). |
 
 ---

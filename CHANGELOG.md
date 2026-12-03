@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.2.1...v1.3.0) (2026-12-03)
+
+### ✨ New Features
+
+* patch «Удаление мусорных файлов» (remove junk folders and root files) ([f1d89bb](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/f1d89bb9bbe1bfa29b8672d73b533c0eb446442b))
+
 ## [1.2.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-03)
 
 ### 🐛 Bug Fixes
