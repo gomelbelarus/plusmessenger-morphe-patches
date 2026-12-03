@@ -16,6 +16,11 @@ Morphe Manager сам скачивает последний релиз (`patches
 Новые релизы собираются автоматически через GitHub Actions (`release.yml`) при каждом коммите
 `feat:` или `fix:` в ветку `main`.
 
+### 🔏 Подпись релизов
+
+Каждый релиз `patches-*.mpp` подписан ключом Ed25519. Публичный ключ — [`morphe-signing.pub`](morphe-signing.pub):
+`EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0=`. Morphe Manager откажется устанавливать подменённый или изменённый файл.
+
 ## Список патчей (генерируется автоматически)
 
 <!-- PATCHES_START -->
