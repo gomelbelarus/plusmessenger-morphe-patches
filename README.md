@@ -44,9 +44,14 @@ gradle-плагин `app.morphe.patches` 2.1.2). Написаны по прис�
 | **Allow copying** | Копирование, сохранение и пересылка в защищённых чатах, а также в личных и секретных чатах | Все чтения `noforwards`, `noforwards_my_enabled`, `noforwards_peer_enabled` → `false`; в `ChatActivity.createMenu` (`d72.A6`) секретный чат считается обычным |
 | **Hide themes app prompt** | Нет предложения установить Plus Messenger Themes | В `x24.run()` проверки `disableCheckForThemes`/`…Local` (`j0a.n3`/`o3`) заменены на `true`; баннер `j0a.E()` → `false` |
 | **Clean AndroidManifest** | Убирает `AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`/`AD_ID`/`TOPICS`, `<uses-library android.ext.adservices>`; меняет `AIzaSyDn35…` на `AIzaSyBAZZ…` | `AndroidManifest.xml` |
-| **Anti-delete** | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt` | ШАГ 1: класс `AntiDeleteHelper` дословно из txt. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
+| **Anti-delete** (автор: **EgorKon**, 4PDA) | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt` | ШАГ 1: класс `AntiDeleteHelper` дословно из txt. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
 | **App name Telegram** | Имя приложения «Plus» / «Plus Messenger» → «Telegram» | `string/ShortAppName`, `string/AppName` |
 | **Replace resources** | Заменяет файлы из `Resources.zip` (лишние варианты тех же drawable/mipmap других плотностей удаляются, чтобы не перекрывать новые) (262 файла: иконки `mipmap-*`, `drawable*`, `values/colors.xml`, `assets/localization_ru.bin`, `assets/audience_network.dex`) | `patches/src/main/resources/plus-resources/` |
+| **Compress graphics** | Сжимает APK (≈76,8 → 72,2 МБ): удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). Работает после всех патчей | все `res/drawable-*dpi*`, `res/mipmap-*dpi*` |
+| **Remove Plus channel link** | Убирает ссылку `https://t.me/plusmsgr` и вызов `ChannelLink` | `j0a.q()`: `getString("ChannelLink")…replace(…)` → `""`; строка `ChannelLink` удалена из `strings.xml`/`public.xml` |
+| **Support link DroidModded** | Ссылка на группу Plus → `https://t.me/DroidModded` | `org.telegram.messenger.a`: `https://t.me/+uufT4kle-OU0ZTJk` |
+| **Remove themes house ad** | Реклама приложения тем | `op2.onClick`: `OnHouseNativeAdClicked` → `""`, ссылка Google Play и `es.rafalense.telegram.themes` → `""`, обработчик сразу выходит |
+| **Theme editor blue color** | Подсказка цвета в редакторе темы | `Components/i0`: `FF009688` → `FF2196F3` |
 
 Anti-delete сделан **ровно по инструкции**: smali класса не менялся (`patches/src/main/smali/AntiDeleteHelper.smali`),
 вставки шагов 2–4 те же, что в txt. Методы ищутся по тем же условиям, что и в регулярках.
@@ -97,6 +102,6 @@ SMALI_JAR=/путь/к/smali-2.5.2.jar sh patches/src/main/smali/build-helpers-d
 * «Allow copying» в секретных чатах показывает полное меню, как в обычном чате. Пункты, которые
   в секретном чате не имеют смысла (например, «Закрепить»), могут не работать.
 * Проверено: Plus Messenger **13.4.3.0 (22791)**, `plus-armStandalone`, пакет `org.telegram.plus`, Morphe Desktop 2.6.3.
-  Применились все 11 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+  Применились все 16 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
 * Пропатченный APK подписан ключом `plus-signing.keystore`. Для обновлений подписывайте тем же ключом,
   иначе придётся снова удалять приложение.
