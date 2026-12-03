@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-03)
+
+### ✨ New Features
+
+* Compress graphics, remove Plus channel link, DroidModded support link, themes house ad, blue theme color; Anti-delete author EgorKon ([3c97885](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/3c978856e034cf5a35761024c6e7155ea6759295))
+
 ## [1.1.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-03)
 
 ### ✨ New Features
