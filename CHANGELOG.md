@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* Sign patch bundle releases (Ed25519) ([e465936](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/e4659365262cf78996e27db489647d3412743301))
+
 ## [1.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-03)
 
 ### ✨ New Features
