@@ -1,7 +1,8 @@
 {
-  "created_at": "2026-12-03T21:34:01",
-  "description": "## [1.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-03)\n\n### ✨ New Features\n\n* Compress graphics, remove Plus channel link, DroidModded support link, themes house ad, blue theme color; Anti-delete author EgorKon ([3c97885](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/3c978856e034cf5a35761024c6e7155ea6759295))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
+  "created_at": "2026-12-03T21:47:21",
+  "description": "## [1.2.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-03)\n\n### 🐛 Bug Fixes\n\n* Sign patch bundle releases (Ed25519) ([e465936](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/e4659365262cf78996e27db489647d3412743301))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.2.1/patches-1.2.1.mpp",
   "signature_download_url": "",
-  "version": "1.2.0"
+  "version": "1.2.1",
+  "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
