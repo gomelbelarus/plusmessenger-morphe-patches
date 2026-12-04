@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-04)
+
+### ✨ New Features
+
+* signature killer hook, forced Russian, ads menu item, gma/localization cleanup, Cleaning category ([3c74c55](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/3c74c554d2d1cd1fc57106c6eb73e1635e04f68d))
+
 ## [1.3.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.2.1...v1.3.0) (2026-12-03)
 
 ### ✨ New Features
