@@ -8,6 +8,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.deleteResource
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -16,9 +17,36 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import org.w3c.dom.Element
 import java.util.logging.Logger
 
+private fun org.w3c.dom.Document.elements(tag: String): List<Element> {
+    val nodes = getElementsByTagName(tag)
+    return (0 until nodes.length).map { nodes.item(it) as Element }
+}
+
 private const val COMMONMARK_ENTITIES = "/org/commonmark/internal/util/entities.properties"
+
+/** Конфигурация рекламных сервисов Google (gma_ad_services_config), удаляемая из res/. */
+private const val GMA_AD_SERVICES_CONFIG = "res/XrZ.xml"
+
+/** Бинарные файлы локализаций из assets, которые удаляются (остаются ru и en). */
+private val REMOVED_LOCALIZATIONS = listOf(
+    "localization_ar.bin",
+    "localization_be.bin",
+    "localization_bg.bin",
+    "localization_ca.bin",
+    "localization_hi.bin",
+    "localization_hr.bin",
+    "localization_ja.bin",
+    "localization_ko.bin",
+    "localization_nl.bin",
+    "localization_uk.bin",
+    "localization_zh_cn.bin",
+    "localization_zh_mo.bin",
+    "localization_zh_hk.bin",
+    "localization_zh_tw.bin",
+)
 
 /** Папки в корне APK, которые удаляются целиком. */
 private val JUNK_DIRECTORIES = listOf(
@@ -48,12 +76,16 @@ internal object CommonmarkEntitiesFingerprint : Fingerprint(
 @Suppress("unused")
 val removeJunkFilesPatch = patch(
     name = "Удаление мусорных файлов",
-    description = "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt " +
-            "и служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, " +
-            "DebugProbesKt.bin и т.д.). Автор: Айфона нет (4PDA).",
+    description = "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, " +
+            "служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, " +
+            "DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config " +
+            "(res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). " +
+            "Автор: Айфона нет (4PDA).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
+
+    category("Cleaning 🧹")
 
     execute {
         // Без org/commonmark/.../entities.properties статический инициализатор commonmark
@@ -101,6 +133,30 @@ val removeJunkFilesPatch = patch(
         entries.filter { JUNK_ROOT_FILE.matches(it) }.forEach { file ->
             deleteResource(file)
             deleted++
+        }
+
+        // Конфигурация рекламных сервисов Google: удаляем файл res/XrZ.xml (gma_ad_services_config).
+        // Публичная запись resources.arsc и запись в zip удаляются автоматически.
+        if (entries.contains(GMA_AD_SERVICES_CONFIG)) {
+            deleteResource(GMA_AD_SERVICES_CONFIG)
+            deleted++
+        }
+
+        // Удаляем из AndroidManifest.xml <property ... android:resource="@xml/gma_ad_services_config"/>,
+        // чтобы не осталось висячего референса на удалённый ресурс.
+        document("AndroidManifest.xml").use { document ->
+            document.elements("property")
+                .filter { it.getAttribute("android:resource") == "@xml/gma_ad_services_config" }
+                .forEach { it.parentNode.removeChild(it) }
+        }
+
+        // Лишние бинарные файлы локализаций из assets: остаются localization_ru.bin и localization_en.bin.
+        REMOVED_LOCALIZATIONS.forEach { file ->
+            val path = "assets/$file"
+            if (entries.contains(path)) {
+                deleteResource(path)
+                deleted++
+            }
         }
 
         Logger.getLogger("RemoveJunkFiles").info("Удалено мусорных файлов: $deleted")

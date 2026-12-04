@@ -61,6 +61,8 @@ val removePlusChannelLinkPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 
+    category("Cleaning 🧹")
+
     execute {
         // Было:
         //   const-string v0, "ChannelLink"
@@ -112,6 +114,8 @@ val supportLinkPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 
+    category("Cleaning 🧹")
+
     execute {
         SupportLinkFingerprint.method.replaceStringConstant(PLUS_SUPPORT_GROUP_LINK, NEW_SUPPORT_LINK)
     }
@@ -125,6 +129,8 @@ val removeThemesHouseAdPatch = patch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
+
+    category("Cleaning 🧹")
 
     execute {
         ThemesHouseAdClickFingerprint.method.apply {

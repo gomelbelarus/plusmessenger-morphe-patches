@@ -41,9 +41,11 @@ gradle-плагин `app.morphe.patches` 2.1.2). Написаны по прис�
 
 | Патч | Что делает | Где (в присланной сборке) |
 |---|---|---|
+| **0 Signature Killer** | Удаляет проверку подписи приложения (Signature Killer, как в MT Manager): хэш подписи всегда сравнивается с пустой строкой, «IsClone: True» никогда не появляется. Выполняется самым первым | `w2a.p()` (classes3.dex): перед `String.contains("7907B891941A")` вставлен `const-string v3, ""` (приёмник), поэтому `contains` всегда ложна |
 | **Hide sponsored messages** | Нет рекламных постов в каналах и ботах | `co8.f2(J)` (`TL_messages_getSponsoredMessages`) → `null`; `sz8.e1(I)` (`TL_feed_getSponsoredMessages`) → `return` |
 | **Hide proxy sponsor** | Нет закреплённого канала-спонсора прокси | `co8.W(Z)` (`TL_help_getPromoData`) → `return` |
 | **Hide video ads** | Нет рекламы в видео | `VideoAds.load()` → `return` |
+| **Remove ads menu item** | Удаляет из меню настроек пункт «Реклама» (рекламный экран) | `l9h.<init>` (classes2.dex): удалено добавление рекламного пункта `Laqg.g(...)` (хэш-обёртка `hmg`, индекс 6 → экран `h9i`) |
 | **Allow screenshots** | Скриншоты и запись экрана везде | Все вызовы `Window.addFlags`/`setFlags`, `SurfaceView.setSecure` и записи в `WindowManager.LayoutParams.flags` идут через `SecureHelper`, который убирает `FLAG_SECURE` (0x2000) |
 | **Disable self-destruct timer** | Исчезающие фото/видео открываются как обычные, без размытия и таймера | `MessageObject.isSecretMedia()` (`if8.p4`) и `needDrawBluredPreview()` (`if8.t5`) → `false` |
 | **Allow copying** | Копирование, сохранение и пересылка в защищённых чатах, а также в личных и секретных чатах | Все чтения `noforwards`, `noforwards_my_enabled`, `noforwards_peer_enabled` → `false`; в `ChatActivity.createMenu` (`d72.A6`) секретный чат считается обычным |
@@ -51,13 +53,14 @@ gradle-плагин `app.morphe.patches` 2.1.2). Написаны по прис�
 | **Clean AndroidManifest** | Убирает `AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`/`AD_ID`/`TOPICS`, `<uses-library android.ext.adservices>`; меняет `AIzaSyDn35…` на `AIzaSyBAZZ…` | `AndroidManifest.xml` |
 | **Anti-delete** (автор: **EgorKon**, 4PDA) | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt` | ШАГ 1: класс `AntiDeleteHelper` дословно из txt. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
 | **App name Telegram** | Имя приложения «Plus» / «Plus Messenger» → «Telegram» | `string/ShortAppName`, `string/AppName` |
+| **Force Russian language** | Принудительно использует русский язык: всегда загружает `localization_ru.bin`, даже если в настройках выбран украинский (или другой) язык | `mgk.a(Locale)` (classes2.dex) → `return "localization_ru.bin"` |
 | **Replace resources** | Заменяет файлы из `Resources.zip` (лишние варианты тех же drawable/mipmap других плотностей удаляются, чтобы не перекрывать новые) (262 файла: иконки `mipmap-*`, `drawable*`, `values/colors.xml`, `assets/localization_ru.bin`, `assets/audience_network.dex`) | `patches/src/main/resources/plus-resources/` |
 | **Compress graphics** | Сжимает APK (≈76,8 → 72,2 МБ): удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). Работает после всех патчей | все `res/drawable-*dpi*`, `res/mipmap-*dpi*` |
 | **Remove Plus channel link** | Убирает ссылку `https://t.me/plusmsgr` и вызов `ChannelLink` | `j0a.q()`: `getString("ChannelLink")…replace(…)` → `""`; строка `ChannelLink` удалена из `strings.xml`/`public.xml` |
 | **Support link DroidModded** | Ссылка на группу Plus → `https://t.me/DroidModded` | `org.telegram.messenger.a`: `https://t.me/+uufT4kle-OU0ZTJk` |
 | **Remove themes house ad** | Реклама приложения тем | `op2.onClick`: `OnHouseNativeAdClicked` → `""`, ссылка Google Play и `es.rafalense.telegram.themes` → `""`, обработчик сразу выходит |
 | **Theme editor blue color** | Подсказка цвета в редакторе темы | `Components/i0`: `FF009688` → `FF2196F3` |
-| **Удаление мусорных файлов** | Удаляет из APK папки `kotlin/`, `com/`, `fabric/`, `META-INF/`, `okhttp3/`, `org/`, `assets/dexopt/` и служебные файлы в корне (`*.properties`, `*.proto`, `*.txt`, `*.lst`, `*.level`, `*.bin`: `builddef.lst`, `version.txt`, `DebugProbesKt.bin`, `client_analytics.proto`, `car-app-api.level` и т.д.). Чтобы Markdown не упал без `entities.properties`, в commonmark (`nh6.<clinit>`) добавлена проверка на `null` | корень APK |
+| **Удаление мусорных файлов** | Удаляет из APK папки `kotlin/`, `com/`, `fabric/`, `META-INF/`, `okhttp3/`, `org/`, `assets/dexopt/` и служебные файлы в корне (`*.properties`, `*.proto`, `*.txt`, `*.lst`, `*.level`, `*.bin`: `builddef.lst`, `version.txt`, `DebugProbesKt.bin`, `client_analytics.proto`, `car-app-api.level` и т.д.). Удаляет конфигурацию рекламных сервисов `gma_ad_services_config` (`res/XrZ.xml`) и её `<property>` в манифесте, а также лишние бинарные файлы локализаций из `assets` (ar, be, bg, ca, hi, hr, ja, ko, nl, uk, zh_cn, zh_mo, zh_hk, zh_tw; остаются `localization_ru.bin` и `localization_en.bin`). Чтобы Markdown не упал без `entities.properties`, в commonmark (`nh6.<clinit>`) добавлена проверка на `null` | корень APK, `res/`, `assets/`, `AndroidManifest.xml` |
 
 Anti-delete сделан **ровно по инструкции**: smali класса не менялся (`patches/src/main/smali/AntiDeleteHelper.smali`),
 вставки шагов 2–4 те же, что в txt. Методы ищутся по тем же условиям, что и в регулярках.
@@ -108,7 +111,8 @@ SMALI_JAR=/путь/к/smali-2.5.2.jar sh patches/src/main/smali/build-helpers-d
 * «Allow copying» в секретных чатах показывает полное меню, как в обычном чате. Пункты, которые
   в секретном чате не имеют смысла (например, «Закрепить»), могут не работать.
 * Проверено: Plus Messenger **13.4.3.0 (22791)**, `plus-armStandalone`, пакет `org.telegram.plus`, Morphe Desktop 2.6.3.
-  Применились все 17 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+  Применились все 20 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
+* Патчи **Clean AndroidManifest**, **Удаление мусорных файлов**, **Remove Plus channel link**, **Remove themes house ad** и **Support link DroidModded** объединены в категорию **Cleaning 🧹**.
 * «Удаление мусорных файлов»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp (приложение
   cookie не использует), а без `car-app-api.level` может не работать Android Auto. `assets/dexopt/` (baseline-профиль)
   новые версии патчера Morphe создают заново для пропатченных dex уже после всех патчей, поэтому

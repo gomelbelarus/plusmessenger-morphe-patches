@@ -34,6 +34,8 @@ val removeAdPermissionsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 
+    category("Cleaning 🧹")
+
     execute {
         document("AndroidManifest.xml").use { document ->
             // <uses-permission android:name="..."/>
