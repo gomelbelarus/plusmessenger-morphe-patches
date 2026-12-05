@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-05)
+
+### ✨ New Features
+
+* 13-patch set for Plus Messenger 13.4.3.0 (9 ported + 4 cleaning, anti-delete gray background) ([4b9c57f](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/4b9c57f80e5f748b63147f0b507f8e941e821c57))
+
 ## 1.0.0 (2026-12-05)
 
 ### ✨ New Features
