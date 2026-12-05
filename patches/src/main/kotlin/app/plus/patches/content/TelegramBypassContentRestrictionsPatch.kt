@@ -29,7 +29,7 @@ val telegramBypassContentRestrictionsPatch = bytecodePatch(
     name = "Bypass content restrictions",
     description = "Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, " +
             "isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 

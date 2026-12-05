@@ -29,7 +29,7 @@ val telegramAntiScreenshotNotificationPatch = bytecodePatch(
     name = "Anti-screenshot notification",
     description = "Прекращает отправку уведомлений об снимке автору сообщения: " +
             "ветка TL_messages_sendScreenshotNotification в Lwzb.l0 обходится через общий хвост.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 

@@ -25,7 +25,7 @@ val telegramDownloadBoostPatch = bytecodePatch(
     name = "Download speed boost",
     description = "Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных " +
             "запросов до 12 в FileLoadOperation.updateParams (Lq25.r).",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 
