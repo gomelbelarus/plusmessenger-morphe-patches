@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/gomelbelarus/plusmessenger-morphe-patches/stargazers"><img src="https://img.shields.io/github/stars/gomelbelarus/plusmessenger-morphe-patches?label=STARS&style=flat-square&color=D4A72C" alt="Stars"></a>
-  <img src="https://img.shields.io/badge/PATCHES-14-D05A9B?style=flat-square" alt="Patches">
+  <img src="https://img.shields.io/badge/PATCHES-15-D05A9B?style=flat-square" alt="Patches">
 </p>
 
 <p align="center">
@@ -61,10 +61,10 @@ Morphe Manager сам скачивает последний релиз (`patches
 
 ## 🩹 Patches list
 
-> [v1.6.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.6.1) · `main` · **14 patches**
+> [v1.6.2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.6.2) · `main` · **15 patches**
 
 <details>
-<summary><strong>Plus Messenger</strong> · 14 patches</summary>
+<summary><strong>Plus Messenger</strong> · 15 patches</summary>
 
 🎯 **Supported versions:**
 
@@ -84,6 +84,7 @@ Morphe Manager сам скачивает последний релиз (`patches
 | **Clean AndroidManifest** | Убирает рекламные разрешения (`AD_ID`, `ACCESS_ADSERVICES_*`), библиотеку `android.ext.adservices` и меняет API-ключ Google в манифесте. |
 | **Compress graphics** | Сжимает APK: удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). |
 | **Download speed boost** | Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных запросов до 12. |
+| **Premium (local)** | Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам. |
 | **Remove ads** | Отключает все источники рекламы: sponsored-сообщения, промо-загрузку, рекламу в ленте/поиске и видео-рекламу. |
 | **Replace resources** | Заменяет ресурсы файлами из `Resources.zip`: иконки (`mipmap-*`), drawable, `colors.xml`, `assets/localization_ru.bin` и `assets/audience_network.dex`. Лишние варианты тех же ресурсов удаляются. |
 | **Ukrainian to Russian language** | При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale). |

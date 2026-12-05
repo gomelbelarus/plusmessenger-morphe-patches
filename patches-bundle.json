@@ -3,6 +3,6 @@
   "description": "## [1.6.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.6.0...v1.6.1) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* add App name Telegram and Ukrainian to Russian language, drop bypass integrity ([08ef4a5](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/08ef4a51d92f2dea17b0831b9c276fb53a3556cd))",
   "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.6.1/patches-1.6.1.mpp",
   "signature_download_url": "",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
