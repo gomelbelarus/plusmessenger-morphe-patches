@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-05)
+
+### ✨ New Features
+
+* rename Signature Killer to "1 Signature Killer" and revamp README ([fff371d](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/fff371d2429df7d638fb415ed774ead61310d0e6))
+
 ## [1.5.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-05)
 
 ### ✨ New Features
