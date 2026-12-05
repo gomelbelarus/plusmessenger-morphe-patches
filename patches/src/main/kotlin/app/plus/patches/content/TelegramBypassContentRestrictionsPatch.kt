@@ -59,20 +59,21 @@ val telegramBypassContentRestrictionsPatch = bytecodePatch(
                 return v0
             """)
         }
-
         // Прямые чтения Message.noforwards → false.
         MessageNoForwardsReaderFingerprint.methodOrNull?.apply {
             val instructions = implementation!!.instructions.toList()
-            instructions.forEachIndexed { index, instruction ->
-                if (instruction.opcode == Opcode.IGET_BOOLEAN) {
-                    val ref = (instruction as ReferenceInstruction).reference as FieldReference
-                    if (ref.definingClass == "Lorg/telegram/tgnet/TLRPC\$Message;" &&
-                        ref.name == "noforwards"
-                    ) {
-                        val register = (instruction as OneRegisterInstruction).registerA
-                        addInstructions(index, "const/4 v$register, 0x0")
-                    }
+            // Итерируем в обратном порядке: вставка addInstructions сдвигает индексы,
+            // поэтому при прямом обходе последующие индексы становятся неверными.
+            instructions.indices.sortedDescending().forEach { index ->
+                if (instructions[index].opcode != Opcode.IGET_BOOLEAN) return@forEach
+                val ref = (instructions[index] as ReferenceInstruction).reference as FieldReference
+                if (ref.definingClass != "Lorg/telegram/tgnet/TLRPC\$Message;" ||
+                    ref.name != "noforwards"
+                ) {
+                    return@forEach
                 }
+                val register = (instructions[index] as OneRegisterInstruction).registerA
+                addInstructions(index, "const/4 v$register, 0x0")
             }
         }
     }

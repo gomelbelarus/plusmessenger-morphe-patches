@@ -77,7 +77,14 @@ val signatureKillerPatch = patch(
             // пустая строка не содержит хэш клона → contains всегда ложна → IsClone: True
             // никогда не добавляется. Приёмник после contains переиспользуется
             // (в него записывается boolean-результат), поэтому перезапись безопасна.
-            addInstruction(hashIndex, "const-string v$receiver, \"\"")
+            //
+            // ВАЖНО: вставляем в hashIndex + 1 (перед invoke-virtual contains), а не в
+            // hashIndex (перед const-string v4, «hash»). Индекс hashIndex принадлежит
+            // инструкции const-string v4, на которую наведён ярлык :goto_95 — вставка
+            // до неё попадает в ветку :catchall_92 (обработчик исключений), а не в
+            // основную ветку. Основная ветка делает goto :goto_95 и пропускает
+            // вставленную инструкцию, поэтому contains всё ещё видит реальный хэш.
+            addInstruction(hashIndex + 1, "const-string v$receiver, \"\"")
         }
     }
 }

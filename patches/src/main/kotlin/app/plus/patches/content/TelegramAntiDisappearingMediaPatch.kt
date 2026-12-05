@@ -3,9 +3,10 @@
 
 package app.plus.patches.content
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
 import app.plus.patches.shared.SecretMediaCloseListenerFingerprint
 import com.android.tools.smali.dexlib2.Opcode
@@ -55,7 +56,9 @@ val telegramAntiDisappearingMediaPatch = bytecodePatch(
 
         // По каждому вызову находим регистр принимателя (регистры invoke-interface)
         // и регистр SecretMediaViewer (источник IGET_OBJECT D0).
-        runIndexes.forEach { runIndex ->
+        // Итерируем в обратном порядке: вставка addInstructionsWithLabels сдвигает
+        // индексы, поэтому при прямом обходе последующие runIndex становятся неверными.
+        runIndexes.sortedDescending().forEach { runIndex ->
             require(instructions[runIndex].opcode == Opcode.INVOKE_INTERFACE) {
                 "Ожидался invoke-interface Runnable.run"
             }
@@ -72,19 +75,26 @@ val telegramAntiDisappearingMediaPatch = bytecodePatch(
             } ?: throw PatchException("Регистр SecretMediaViewer не найден перед Runnable.run()")
             val viewer = (instructions[viewerIndex] as TwoRegisterInstruction).registerB
 
-            // В ветке кейса свободен v0 (before invoke: IGET_OBJECT v3, IF_EQZ v3).
-            val replacement = """
-                iget-object v0, v$viewer, Lorg/telegram/ui/SecretMediaViewer;->w0:Lif8;
-                if-eqz v0, :morphe_ad_run_callback
-                invoke-virtual {v0}, Lif8;->p4()Z
-                move-result v0
-                if-nez v0, :morphe_ad_skip_callback
-                :morphe_ad_run_callback
-                invoke-interface {v$receiver}, Ljava/lang/Runnable;->run()V
-                :morphe_ad_skip_callback
-            """.trimIndent()
+            // Вставляем проверку BEFORE invoke: читаем MessageObject из поля w0,
+            // если медиа секретное (if8.p4), пропускаем вызов run() через ExternalLabel
+            // после invoke. Если не секретное — падаем через :morphe_ad_run_callback
+            // к original invoke. Читаем w0 заново в блоке — гарантирует, что v0
+            // корректно заполнен даже если stock iget-object был оптимизирован.
+            val afterInvoke = instructions.getOrNull(runIndex + 1)
+                ?: throw PatchException("После Runnable.run() нет инструкции для ExternalLabel")
 
-            method.replaceInstruction(runIndex, replacement)
+            method.addInstructionsWithLabels(
+                runIndex,
+                """
+                    iget-object v0, v$viewer, Lorg/telegram/ui/SecretMediaViewer;->w0:Lif8;
+                    if-eqz v0, :morphe_ad_run_callback
+                    invoke-virtual {v0}, Lif8;->p4()Z
+                    move-result v0
+                    if-nez v0, :morphe_ad_skip_callback
+                    :morphe_ad_run_callback
+                """.trimIndent(),
+                ExternalLabel("morphe_ad_skip_callback", afterInvoke),
+            )
         }
     }
 }
