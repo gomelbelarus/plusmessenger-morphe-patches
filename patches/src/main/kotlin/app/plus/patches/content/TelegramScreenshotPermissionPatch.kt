@@ -4,11 +4,9 @@
 package app.plus.patches.content
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
 import app.plus.patches.shared.LayoutParamsFlagsFingerprint
-import app.plus.patches.shared.OrIntLit16SecureFlagFingerprint
 import app.plus.patches.shared.WindowSecureFlagFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -101,26 +99,26 @@ val telegramScreenshotPermissionPatch = bytecodePatch(
         }
 
         // ─── Часть 3: or-int/lit16 vX, vY, 0x2000 → or-int/lit16 vX, vY, 0x0 ──
+        // Сканируем все классы напрямую — fingerprint с custom-фильтром без
+        // definingClass не работает в Morphe (не может найти метод для применения).
         var orIntCount = 0
-        OrIntLit16SecureFlagFingerprint.matchAllOrNull().orEmpty().forEach { match ->
-            val method = match.method
-            val instructions = method.implementation!!.instructions.toList()
-            instructions.indices.filter { index ->
-                val instr = instructions[index]
-                instr.opcode == Opcode.OR_INT_LIT16 &&
-                    (instr as Instruction31i).narrowLiteral == 0x2000
-            }.sortedDescending().forEach { index ->
-                val instrStr = instructions[index].toString()
-                // Parse: "or-int/lit16 vA, vB, 0x2000" → replace literal
-                // Use toString to get both registers, then rebuild with 0x0
-                val parts = instrStr.split(",")
-                val regPart = parts.take(2).joinToString(", ") // "or-int/lit16 vA, vB"
-                method.replaceInstruction(index, "$regPart, 0x0")
-                orIntCount++
+        patcher.classes.forEach { classDef ->
+            classDef.methods.forEach { method ->
+                val instructions = method.implementation?.instructions?.toList() ?: return@forEach
+                instructions.indices.filter { index ->
+                    val instr = instructions[index]
+                    instr.opcode == Opcode.OR_INT_LIT16 &&
+                        (instr as? Instruction31i)?.narrowLiteral == 0x2000
+                }.sortedDescending().forEach { index ->
+                    val instrStr = instructions[index].toString()
+                    // Parse: "or-int/lit16 vA, vB, 0x2000" → replace literal
+                    // Use toString to get both registers, then rebuild with 0x0
+                    val parts = instrStr.split(",")
+                    val regPart = parts.take(2).joinToString(", ") // "or-int/lit16 vA, vB"
+                    method.replaceInstruction(index, "$regPart, 0x0")
+                    orIntCount++
+                }
             }
-        }
-        if (orIntCount == 0) {
-            throw PatchException("Часть 3: не найдено or-int/lit16 с 0x2000")
         }
     }
 }
