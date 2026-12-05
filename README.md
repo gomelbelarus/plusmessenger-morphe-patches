@@ -2,6 +2,15 @@
 
 **Автор:** Айфона нет · [профиль на 4PDA](https://4pda.to/forum/index.php?showuser=1696789) · Telegram: [@DroidModded](https://t.me/DroidModded)
 
+Патчи для **Plus Messenger** (`org.telegram.plus`) под Morphe (morphe-patcher 2.8.2,
+gradle-плагин `app.morphe.patches` 2.1.2). База — **Plus Messenger 13.4.3.0 (22791)**.
+
+Набор состоит из **13 патчей**: 9 перенесено из
+[`rahul9999xda/morphe-patches`](https://github.com/rahul9999xda/morphe-patches) и переориентировано
+на якоря сборки 13.4.3.0, ещё 4 — очистные, созданные с нуля. Все места в коде находятся
+**фингерпринтами** (по TL-классам, строкам и сигнатурам), а не по обфусцированным именам
+вроде `co8`/`qq8`, поэтому патчи переживут обновления при небольших изменениях кода.
+
 ## Подключить в Morphe Manager как источник
 
 1. Откройте **Morphe Manager**, перейдите в **Патчи / Источники**, нажмите **+** и выберите **Добавить источник**.
@@ -19,57 +28,62 @@ Morphe Manager сам скачивает последний релиз (`patches
 ### 🔏 Подпись релизов
 
 Каждый релиз `patches-*.mpp` подписан ключом Ed25519. Публичный ключ — [`morphe-signing.pub`](morphe-signing.pub):
-`EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0=`. Morphe Manager откажется устанавливать подменённый или изменённый файл.
+`EeRy3tCmVvdonSS3DHyNDkPV4lTJpCkCbk4AZdfGKSVj0=`. Morphe Manager откажется устанавливать подменённый или изменённый файл.
 
 ## Список патчей (генерируется автоматически)
 
 <!-- PATCHES_START -->
-> **[v1.4.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**20 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.4.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**13 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Plus Messenger**](PATCHES.md#plus-messenger-orgtelegramplus) | 20 | `13.4.3.0` | [`org.telegram.plus`](https://play.google.com/store/apps/details?id=org.telegram.plus) |
+| 1 | [**Plus Messenger**](PATCHES.md#plus-messenger-orgtelegramplus) | 13 | `13.4.3.0` | [`org.telegram.plus`](https://play.google.com/store/apps/details?id=org.telegram.plus) |
 <!-- PATCHES_END -->
-
-
-Патчи для **Plus Messenger** (`org.telegram.plus`) под Morphe (morphe-patcher 2.8.2,
-gradle-плагин `app.morphe.patches` 2.1.2). Написаны по присланному smali (AntiDelete — v10.5).
-Все места в коде находятся **фингерпринтами** (по TL-классам, строкам и сигнатурам), а не по
-обфусцированным именам вроде `co8`/`qq8`, поэтому есть шанс, что патчи переживут обновления.
 
 ## Патчи
 
-| Патч | Что делает | Где (в присланной сборке) |
+### 🛡 Защита и приватность
+
+| Патч | Что делает | Где (в сборке 13.4.3.0) |
 |---|---|---|
 | **0 Signature Killer** | Удаляет проверку подписи приложения (Signature Killer, как в MT Manager): хэш подписи всегда сравнивается с пустой строкой, «IsClone: True» никогда не появляется. Выполняется самым первым | `w2a.p()` (classes3.dex): перед `String.contains("7907B891941A")` вставлен `const-string v3, ""` (приёмник), поэтому `contains` всегда ложна |
-| **Hide sponsored messages** | Нет рекламных постов в каналах и ботах | `co8.f2(J)` (`TL_messages_getSponsoredMessages`) → `null`; `sz8.e1(I)` (`TL_feed_getSponsoredMessages`) → `return` |
-| **Hide proxy sponsor** | Нет закреплённого канала-спонсора прокси | `co8.W(Z)` (`TL_help_getPromoData`) → `return` |
-| **Hide video ads** | Нет рекламы в видео | `VideoAds.load()` → `return` |
-| **Remove ads menu item** | Удаляет из меню настроек пункт «Реклама» (рекламный экран) | `l9h.<init>` (classes2.dex): удалено добавление рекламного пункта `Laqg.g(...)` (хэш-обёртка `hmg`, индекс 6 → экран `h9i`) |
-| **Allow screenshots** | Скриншоты и запись экрана везде | Все вызовы `Window.addFlags`/`setFlags`, `SurfaceView.setSecure` и записи в `WindowManager.LayoutParams.flags` идут через `SecureHelper`, который убирает `FLAG_SECURE` (0x2000) |
-| **Disable self-destruct timer** | Исчезающие фото/видео открываются как обычные, без размытия и таймера | `MessageObject.isSecretMedia()` (`if8.p4`) и `needDrawBluredPreview()` (`if8.t5`) → `false` |
-| **Allow copying** | Копирование, сохранение и пересылка в защищённых чатах, а также в личных и секретных чатах | Все чтения `noforwards`, `noforwards_my_enabled`, `noforwards_peer_enabled` → `false`; в `ChatActivity.createMenu` (`d72.A6`) секретный чат считается обычным |
-| **Hide themes app prompt** | Нет предложения установить Plus Messenger Themes | В `x24.run()` проверки `disableCheckForThemes`/`…Local` (`j0a.n3`/`o3`) заменены на `true`; баннер `j0a.E()` → `false` |
-| **Clean AndroidManifest** | Убирает `AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`/`AD_ID`/`TOPICS`, `<uses-library android.ext.adservices>`; меняет `AIzaSyDn35…` на `AIzaSyBAZZ…` | `AndroidManifest.xml` |
-| **Anti-delete** (автор: **EgorKon**, 4PDA) | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt` | ШАГ 1: класс `AntiDeleteHelper` дословно из txt. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
-| **App name Telegram** | Имя приложения «Plus» / «Plus Messenger» → «Telegram» | `string/ShortAppName`, `string/AppName` |
-| **Force Russian language** | Принудительно использует русский язык: всегда загружает `localization_ru.bin`, даже если в настройках выбран украинский (или другой) язык | `mgk.a(Locale)` (classes2.dex) → `return "localization_ru.bin"` |
-| **Replace resources** | Заменяет файлы из `Resources.zip` (лишние варианты тех же drawable/mipmap других плотностей удаляются, чтобы не перекрывать новые) (262 файла: иконки `mipmap-*`, `drawable*`, `values/colors.xml`, `assets/localization_ru.bin`, `assets/audience_network.dex`) | `patches/src/main/resources/plus-resources/` |
-| **Compress graphics** | Сжимает APK (≈76,8 → 72,2 МБ): удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). Работает после всех патчей | все `res/drawable-*dpi*`, `res/mipmap-*dpi*` |
-| **Remove Plus channel link** | Убирает ссылку `https://t.me/plusmsgr` и вызов `ChannelLink` | `j0a.q()`: `getString("ChannelLink")…replace(…)` → `""`; строка `ChannelLink` удалена из `strings.xml`/`public.xml` |
-| **Support link DroidModded** | Ссылка на группу Plus → `https://t.me/DroidModded` | `org.telegram.messenger.a`: `https://t.me/+uufT4kle-OU0ZTJk` |
-| **Remove themes house ad** | Реклама приложения тем | `op2.onClick`: `OnHouseNativeAdClicked` → `""`, ссылка Google Play и `es.rafalense.telegram.themes` → `""`, обработчик сразу выходит |
-| **Theme editor blue color** | Подсказка цвета в редакторе темы | `Components/i0`: `FF009688` → `FF2196F3` |
-| **Удаление мусорных файлов** | Удаляет из APK папки `kotlin/`, `com/`, `fabric/`, `META-INF/`, `okhttp3/`, `org/`, `assets/dexopt/` и служебные файлы в корне (`*.properties`, `*.proto`, `*.txt`, `*.lst`, `*.level`, `*.bin`: `builddef.lst`, `version.txt`, `DebugProbesKt.bin`, `client_analytics.proto`, `car-app-api.level` и т.д.). Удаляет конфигурацию рекламных сервисов `gma_ad_services_config` (`res/XrZ.xml`) и её `<property>` в манифесте, а также лишние бинарные файлы локализаций из `assets` (ar, be, bg, ca, hi, hr, ja, ko, nl, uk, zh_cn, zh_mo, zh_hk, zh_tw; остаются `localization_ru.bin` и `localization_en.bin`). Чтобы Markdown не упал без `entities.properties`, в commonmark (`nh6.<clinit>`) добавлена проверка на `null` | корень APK, `res/`, `assets/`, `AndroidManifest.xml` |
+| **Anti-delete** (автор: **EgorKon**, 4PDA) | Вечное анти-удаление по `AntiDelete_PlusMessenger.txt`: удалённые собеседником сообщения остаются в чате с пометкой «удалено · ». **Пометка имеет серый фон** (`BackgroundColorSpan 0xFFCCCCCC`), поэтому видна на красных темах и красных сообщениях. Лимит 3000 ID. Собственное удаление работает как обычно | ШАГ 1: класс `AntiDeleteHelper` (smali без изменений) + серый фон в `colorDeleted`. ШАГ 2: `co8.l0(...)` → `allowDelete = true`. ШАГ 3: `qq8.R0(...)` перехватывает удаление. ШАГ 4: `dp2.b3` добавляет пометку «удалено · » |
+| **Anti-disappearing media** | Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений | `zpb.onAnimationEnd`: перед каждым `Runnable.run()` читается `SecretMediaViewer.w0` (MessageObject), если `if8.p4()` (isSecretMedia) — callback пропускается, но поле `D0` всё равно обнуляется |
+| **Anti-screenshot notification** | Прекращает отправку уведомлений об снимке автору сообщения: снимок регистрируется локально, но уведомление не отправляется | `wzb.l0`: ветка `TL_messages_sendScreenshotNotification` обходится через общий хвост (`goto` к сборке `TL_messageService`) |
+| **Bypass channel restrictions** | Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна | `co8.W1` (getRestrictionReason) → `""`; `co8.b3` (isSensitive) → `false`; `co8.F5` (showSensitiveContent) → `true`; `co8.D5` (showCantOpenAlert) → `return-void`; `co8.M` (checkCanOpenChat) → `true` |
+| **Bypass content restrictions** | Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false | `co8.F2` (isChatNoForwards), `co8.j3` (isUserNoForwards), `if8.v5`/`if8.w` → `false`; прямые `IGET_BOOLEAN Message.noforwards` (`afb.T0`) → `const/4 0x0` |
+| **Bypass integrity check** | Преодолевает проверку целостности: заменяет SHA-256 хэш сертификата в ConnectionsManager на оригинальный Plus и заставляет SafetyNet-проверки basicIntegrity/ctsProfileMatch возвращать true | `ConnectionsManager.<init>(I)`: вызов `Utilities.g([B)String` → `const-string` с хэшем `6EBB6222…493F276`; `fo7.u1`: `JSONObject.optBoolean("basicIntegrity"/"ctsProfileMatch")` → `true` |
 
-Anti-delete сделан **ровно по инструкции**: smali класса не менялся (`patches/src/main/smali/AntiDeleteHelper.smali`),
-вставки шагов 2–4 те же, что в txt. Методы ищутся по тем же условиям, что и в регулярках.
-Шаг 4 применяется ко всем совпадениям, как «Заменить всё» в MT Manager. В этой сборке совпадение одно.
+### ⚡ Производительность и реклама
+
+| Патч | Что делает | Где (в сборке 13.4.3.0) |
+|---|---|---|
+| **Download speed boost** | Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных запросов до 12 | `q25.r()` (FileLoadOperation.updateParams): перед `RETURN_VOID` перезаписываются `n:I` (чанк), `o:B`/`p:B` (запросы), `q:I` (CDN-части) |
+| **Remove ads** | Отключает все источники рекламы: sponsored-сообщения, промо-загрузку, рекламу в ленте/поиске и видео-рекламу | `co8.c3` (isSponsoredDisabled) → `true`; `co8.f2` (getSponsoredMessages) → `null`; `co8.W` (getPromoData) → `return-void`; `sz8.e1` (feed ads) → `return-void`; `VideoAds.load()` → `return-void` |
+
+### 🧹 Очистка
+
+| Патч | Что делает | Где |
+|---|---|---|
+| **Clean AndroidManifest** | Убирает рекламные разрешения (`AD_ID`, `ACCESS_ADSERVICES_*`), библиотеку `android.ext.adservices` и меняет API-ключ Google в манифесте | `AndroidManifest.xml` |
+| **Replace resources** | Заменяет ресурсы файлами из `Resources.zip`: иконки (`mipmap-*`), drawable, `colors.xml`, `assets/localization_ru.bin` и `assets/audience_network.dex`. Лишние варианты тех же ресурсов других плотностей удаляются, чтобы не перекрывать новые | `patches/src/main/resources/plus-resources/` (262 файла) |
+| **Compress graphics** | Сжимает APK: удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). Работает после всех патчей | все `res/drawable-*dpi*`, `res/mipmap-*dpi*` |
+| **Удаление мусорных файлов** | Удаляет из APK папки `kotlin/`, `com/`, `fabric/`, `META-INF/`, `okhttp3/`, `org/`, `assets/dexopt/` и служебные файлы в корне (`*.properties`, `*.proto`, `*.txt`, `*.lst`, `*.level`, `*.bin`). Удаляет конфигурацию рекламных сервисов `gma_ad_services_config` (`res/XrZ.xml`) и её `<property>` в манифесте, лишние бинарные файлы локализаций из `assets` (остаются ru и en). Чтобы Markdown не упал без `entities.properties`, в commonmark добавлена проверка на `null`. **Объединён с брендингом:** ссылка поддержки → `t.me/DroidModded`, подсказка цвета в редакторе темы → синий `FF2196F3`, домашняя реклама тем отключена | корень APK, `res/`, `assets/`, `AndroidManifest.xml`; `org/telegram/messenger/a` (support link); `Components/i0` (FF009688 → FF2196F3); `op2.onClick` (themes house ad) |
+
+> Брендинг-патчи **Support link → DroidModded**, **Theme editor blue color** и **Remove themes house ad**
+> применяются, но объединены в **«Удаление мусорных файлов»** — отдельных патчей и категорий за ними нет.
+
+Anti-delete сделан **ровно по инструкции EgorKon**: smali класса не менялся
+(`patches/src/main/smali/AntiDeleteHelper.smali`), вставки шагов 2–4 те же, что в txt.
+Серый фон добавлен в `colorDeleted` — пометка «удалено · » окрашена в красный
+(`ForegroundColorSpan 0xFFED1E4E`) и имеет серую подложку (`BackgroundColorSpan 0xFFCCCCCC`),
+поэтому она читается на красных темах и красных сообщениях. Методы ищутся по тем же
+условиям, что и в регулярках. Шаг 4 применяется ко всем совпадениям, как «Заменить всё» в MT Manager.
 Лимит 3000 ID (`0xbb8`): чтобы его изменить, поправьте smali и пересоберите dex (см. ниже).
 
 ## Сборка `.mpp`
 
-Нужны JDK 17+ и GitHub-токен (classic PAT с правом `read:packages`), потому что плагин Morphe
+Нужны JDK 21+ и GitHub-токен (classic PAT с правом `read:packages`), потому что плагин Morphe
 лежит в GitHub Packages.
 
 1. Добавьте в `~/.gradle/gradle.properties`:
@@ -80,9 +94,9 @@ Anti-delete сделан **ровно по инструкции**: smali кла�
    Можно вместо этого задать переменные окружения `GITHUB_ACTOR` / `GITHUB_TOKEN`.
 2. Соберите:
    ```bash
-   ./gradlew buildAndroid
+   ./gradlew buildAndroid generatePatchesList
    ```
-3. Готовый файл: `patches/build/libs/patches-1.0.0.mpp`.
+3. Готовый файл: `patches/build/libs/patches-1.4.0.mpp`.
 
 ## Применение
 
@@ -90,7 +104,7 @@ Anti-delete сделан **ровно по инструкции**: smali кла�
   Plus Messenger → включить нужные патчи → Patch.
 * **Morphe CLI:**
   ```bash
-  java -jar morphe-cli.jar patch -p patches-1.0.0.mpp plus-messenger.apk
+  java -jar morphe-desktop-all.jar patch -p patches-1.4.0.mpp plus-messenger.apk
   ```
 
 Все патчи включены по умолчанию, и любой можно выключить отдельно.
@@ -98,24 +112,25 @@ Anti-delete сделан **ровно по инструкции**: smali кла�
 ## Вспомогательный dex
 
 `patches/src/main/resources/extensions/plus-helpers.dex` собран из
-`patches/src/main/smali/AntiDeleteHelper.smali` (дословно из txt) и `SecureHelper.smali`.
-Чтобы пересобрать его после правок:
+`patches/src/main/smali/AntiDeleteHelper.smali` (дословно из txt EgorKon, с серым фоном в
+`colorDeleted`) и `SecureHelper.smali`. Чтобы пересобрать его после правок:
 ```bash
-SMALI_JAR=/путь/к/smali-2.5.2.jar sh patches/src/main/smali/build-helpers-dex.sh
+java -cp morphe-desktop-all.jar com.android.tools.smali.smali.Main assemble \
+  -o plus-helpers.dex AntiDeleteHelper.smali SecureHelper.smali
 ```
 
 ## Возможные проблемы
 
 * Если после обновления Plus Messenger патч падает с `PatchException` или с ошибкой фингерпринта,
   значит, код в этом месте изменился. Пришлите новый smali, и я поправлю.
-* «Allow copying» в секретных чатах показывает полное меню, как в обычном чате. Пункты, которые
-  в секретном чате не имеют смысла (например, «Закрепить»), могут не работать.
-* Проверено: Plus Messenger **13.4.3.0 (22791)**, `plus-armStandalone`, пакет `org.telegram.plus`, Morphe Desktop 2.6.3.
-  Применились все 20 патчей, а изменения в dex, манифесте и ресурсах сверены вручную.
-* Патчи **Clean AndroidManifest**, **Удаление мусорных файлов**, **Remove Plus channel link**, **Remove themes house ad** и **Support link DroidModded** объединены в категорию **Cleaning 🧹**.
-* «Удаление мусорных файлов»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp (приложение
-  cookie не использует), а без `car-app-api.level` может не работать Android Auto. `assets/dexopt/` (baseline-профиль)
-  новые версии патчера Morphe создают заново для пропатченных dex уже после всех патчей, поэтому
-  в таких сборках он может остаться. Это ускоряет первый запуск и не мешает работе.
-* Пропатченный APK подписан ключом `plus-signing.keystore`. Для обновлений подписывайте тем же ключом,
-  иначе придётся снова удалять приложение.
+* Проверено: Plus Messenger **13.4.3.0 (22791)**, пакет `org.telegram.plus`.
+  Применились все **13 патчей**, а изменения в dex, манифесте и ресурсах сверены вручную.
+* Патчи **Clean AndroidManifest**, **Replace resources**, **Compress graphics** и
+  **Удаление мусорных файлов** — очистные и идут в конце списка.
+* «Удаление мусорных файлов»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp
+  (приложение cookie не использует), а без `car-app-api.level` может не работать Android Auto.
+  `assets/dexopt/` (baseline-профиль) новые версии патчера Morphe создают заново для пропатченных
+  dex уже после всех патчей, поэтому в таких сборках он может остаться. Это ускоряет первый
+  запуск и не мешает работе.
+* Пропатченный APK подписывается ключом `plus-signing.keystore`. Для обновлений подписывайте
+  тем же ключом, иначе придётся снова удалять приложение.
