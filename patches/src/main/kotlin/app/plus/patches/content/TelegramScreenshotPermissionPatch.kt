@@ -14,6 +14,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21s
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction31i
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -83,7 +84,7 @@ val telegramScreenshotPermissionPatch = bytecodePatch(
                     val instr = instructions[idx]
                     instr.opcode == Opcode.CONST_16 &&
                         (instr as OneRegisterInstruction).registerA == valueReg &&
-                        (instr as Instruction31i).narrowLiteral == 0x2000
+                        (instr as Instruction21s).narrowLiteral == 0x2000
                 }
                 if (found) {
                     // Заменяем const/16 vX, 0x2000 на const/16 vX, 0x0
@@ -91,7 +92,7 @@ val telegramScreenshotPermissionPatch = bytecodePatch(
                         val instr = instructions[idx]
                         instr.opcode == Opcode.CONST_16 &&
                             (instr as OneRegisterInstruction).registerA == valueReg &&
-                            (instr as Instruction31i).narrowLiteral == 0x2000
+                            (instr as Instruction21s).narrowLiteral == 0x2000
                     }.sortedDescending().forEach { idx ->
                         method.replaceInstruction(idx, "const/16 v$valueReg, 0x0")
                     }
