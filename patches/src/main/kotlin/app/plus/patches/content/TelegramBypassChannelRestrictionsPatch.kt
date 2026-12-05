@@ -28,7 +28,7 @@ val telegramBypassChannelRestrictionsPatch = bytecodePatch(
     name = "Bypass channel restrictions",
     description = "Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля " +
             "всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 

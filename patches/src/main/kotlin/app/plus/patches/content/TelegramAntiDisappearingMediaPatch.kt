@@ -32,7 +32,7 @@ val telegramAntiDisappearingMediaPatch = bytecodePatch(
     name = "Anti-disappearing media",
     description = "Сохраняет секретные медиа (фото/видео с таймером) в устройстве после " +
             "просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
 

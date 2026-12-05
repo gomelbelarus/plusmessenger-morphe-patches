@@ -7,6 +7,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 // ════════════════════════════════════════════════════════════════════════════════
 // Фингерпринты Plus Messenger 13.4.3.0 (22791), R8-обфускованная сборка.
@@ -342,6 +343,71 @@ internal object ConnectionsManagerCertHashFingerprint : Fingerprint(
             name = "g",
             parameters = listOf("[B"),
             returnType = "Ljava/lang/String;",
+        ),
+    ),
+)
+
+// ─── Разрешение скроншотов и записи экрана ─────────────────────────────────
+// ЧАСТЬ 1: Window.addFlags/setFlags с флагом 0x2000 (FLAG_SECURE).
+// Поиск: 0x2000 + invoke-virtual Window.addFlags/setFlags → замена на 0x0.
+// В 13.4.3.0 SecureHelper уже стрижит 0x2000, поэтому совпадений может быть 0.
+internal object WindowSecureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/view/Window;",
+            name = "addFlags",
+            parameters = listOf("I"),
+            returnType = "V",
+        ),
+        methodCall(
+            definingClass = "Landroid/view/Window;",
+            name = "setFlags",
+            parameters = listOf("I", "I"),
+            returnType = "V",
+        ),
+    ),
+)
+
+// ЧАСТЬ 2: iput в LayoutParams.flags после const vX, -0x7ffe...ef8.
+// В 13.4.3.0 SecureHelper.strip уже стрижит 0x2000 — совпадений может быть 0.
+internal object LayoutParamsFlagsFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            definingClass = "Landroid/view/WindowManager\$LayoutParams;",
+            name = "flags",
+            type = "I",
+            opcode = Opcode.IPUT,
+        ),
+    ),
+)
+
+// ЧАСТЬ 3: or-int/lit16 vX, vY, 0x2000 → or-int/lit16 vX, vY, 0x0.
+// Находит 34 совпадения в 13.4.3.0 — основная часть патча.
+internal object OrIntLit16SecureFlagFingerprint : Fingerprint(
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            it.opcode == Opcode.OR_INT_LIT16 &&
+                (it as? com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction31i)?.narrowLiteral == 0x2000
+        } == true
+    },
+)
+
+// ─── Удаление видеорекламы ───────────────────────────────────────────────
+// Вызовы VideoAds.load()V и VideoAds.show()V → замена на nop (комментарий).
+// В 13.4.3.0 оба вызова находятся внутри VideoAds.smali (classes5.dex).
+internal object VideoAdsCallFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Lorg/telegram/messenger/video/VideoAds;",
+            name = "load",
+            parameters = emptyList(),
+            returnType = "V",
+        ),
+        methodCall(
+            definingClass = "Lorg/telegram/messenger/video/VideoAds;",
+            name = "show",
+            parameters = emptyList(),
+            returnType = "V",
         ),
     ),
 )
