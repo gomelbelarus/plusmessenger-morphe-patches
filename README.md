@@ -45,6 +45,10 @@
 https://github.com/gomelbelarus/plusmessenger-morphe-patches
 ```
 
+<a href="https://morphe.software/add-source?github=gomelbelarus/plusmessenger-morphe-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
 Morphe Manager сам скачивает последний релиз (`patches-*.mpp`) и сообщает об обновлениях.
 Новые релизы собираются автоматически через GitHub Actions (`release.yml`) при каждом коммите
 `feat:` или `fix:` в ветку `main`.
