@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-06T11:03:04",
-  "description": "## [2.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.1.0...v2.2.0) (2026-12-06)\n\n### ✨ New Features\n\n* удалить Build number 99999 и пронумеровать патчи ([ee9f598](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/ee9f59872ca395dbdd68b5f2488ebe1ca300c96f))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.2.0/patches-2.2.0.mpp",
+  "created_at": "2026-12-06T11:18:17",
+  "description": "## [2.3.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.2.0...v2.3.0) (2026-12-06)\n\n### ✨ New Features\n\n* в патче Anti-delete изменить пометку «удалено · » на «удалено » ([b2fd664](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/b2fd6642079378ef7047885690f84d302d6d06af))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.3.0/patches-2.3.0.mpp",
   "signature_download_url": "",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
