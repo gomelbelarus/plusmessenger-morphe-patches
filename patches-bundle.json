@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-06T09:07:35",
-  "description": "## [1.8.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.7.1...v1.8.0) (2026-12-06)\n\n### ✨ New Features\n\n* объединить патчи скриншотов в Anti-screenshot, переименовать Clean resources и Remove VideoAds ([666d69f](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/666d69f9739551493666e116aaceb1179a5683c2))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.8.0/patches-1.8.0.mpp",
+  "created_at": "2026-12-06T09:36:05",
+  "description": "## [1.9.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-06)\n\n### ✨ New Features\n\n* удалить патч Download speed boost (ломал приложение) ([b3546d9](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/b3546d937c34ec0e16ba0892c219d1b55efad406))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.9.0/patches-1.9.0.mpp",
   "signature_download_url": "",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
