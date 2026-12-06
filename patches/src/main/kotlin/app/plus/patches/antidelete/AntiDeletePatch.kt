@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
  *         см. patches/src/main/smali/AntiDeleteHelper.smali) добавляется через helpersPatch.
  * ШАГ 2 — MessagesController.deleteMessages(...) ставит allowDelete = true.
  * ШАГ 3 — MessagesStorage.markMessagesAsDeleted(...) перехватывает удаление.
- * ШАГ 4 — красная пометка «· удалено · » в ChatMessageCell.
+ * ШАГ 4 — красная пометка «удалено · » в ChatMessageCell.
  *
  * Поиск методов — те же условия, что и в регулярных выражениях инструкции.
  */
@@ -90,7 +90,7 @@ private fun List<Instruction>.hasStep4Match() = indices.any { step4MatchAt(it) }
 val antiDeletePatch = patch(
     name = "02 Anti-delete",
     description = "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником " +
-            "сообщения остаются в чате с красной пометкой «· удалено · ». Лимит 3000 ID. " +
+            "сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. " +
             "Собственное удаление работает как обычно. Автор: EgorKon (4PDA).",
     default = true
 ) {
@@ -124,7 +124,7 @@ val antiDeletePatch = patch(
             """
         )
 
-        // ШАГ 4. Красная пометка «· удалено · » до расчёта ширины.
+        // ШАГ 4. Красная пометка «удалено · » до расчёта ширины.
         val count = forEachMethodMatching(
             methodPredicate = { instructions -> instructions.hasStep4Match() }
         ) { method ->
@@ -149,7 +149,7 @@ val antiDeletePatch = patch(
         }
 
         if (count == 0) {
-            throw PatchException("ШАГ 4: не найдено место для пометки «· удалено · »")
+            throw PatchException("ШАГ 4: не найдено место для пометки «удалено · »")
         }
     }
 }
