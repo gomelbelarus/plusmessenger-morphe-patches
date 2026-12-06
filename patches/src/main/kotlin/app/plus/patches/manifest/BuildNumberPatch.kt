@@ -13,7 +13,7 @@ private const val FORCED_VERSION_CODE = "99999"
 @Suppress("unused")
 val buildNumberPatch = patch(
     name = "Build number 99999",
-    description = "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, " +\
+    description = "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, " +
             "независимо от исходного versionCode приложения.",
     default = true
 ) {
