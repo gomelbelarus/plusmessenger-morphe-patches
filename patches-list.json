@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "patches": [
     {
       "name": "1 Signature Killer",
@@ -312,40 +312,6 @@
       "name": "Compress graphics",
       "description": "Сжимает APK: удаляет дубликаты графики (drawable/mipmap) в ldpi/mdpi/hdpi/xhdpi/xxxhdpi и оставляет только xxhdpi (если xxhdpi нет — один ближайший вариант). Автор: Айфона нет (4PDA).res/**CompressGraphicsУдалено дубликатов графики: $deleted",
       "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.telegram.plus",
-          "name": "Plus Messenger",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#2AA3E6",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "13.4.3.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Download speed boost",
-      "description": "Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных запросов до 12 в FileLoadOperation.updateParams (Lq25.r).Не найден Lq25.r (FileLoadOperation.updateParams)Lq25.r не имеет кодаВ Lq25.r нет RETURN_VOID",
-      "default": false,
       "category": null,
       "compatiblePackages": [
         {

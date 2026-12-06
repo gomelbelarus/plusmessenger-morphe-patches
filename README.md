@@ -61,10 +61,10 @@ Morphe Manager сам скачивает последний релиз (`patches
 
 ## 🩹 Patches list
 
-> [v1.8.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.8.0) · `main` · **16 patches**
+> [v1.9.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.9.0) · `main` · **15 patches**
 
 <details>
-<summary><strong>Plus Messenger</strong> · 16 patches</summary>
+<summary><strong>Plus Messenger</strong> · 15 patches</summary>
 
 🎯 **Supported versions:**
 
@@ -83,7 +83,6 @@ Morphe Manager сам скачивает последний релиз (`patches
 | **Bypass content restrictions** | Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards и чтения Message.noforwards фиксируются в false. |
 | **Clean AndroidManifest** | Убирает рекламные разрешения (`AD_ID`, `ACCESS_ADSERVICES_*`), библиотеку `android.ext.adservices` и меняет API-ключ Google в манифесте. |
 | **Compress graphics** | Сжимает APK: удаляет дубликаты drawable/mipmap других плотностей, оставляет только `xxhdpi` (если `xxhdpi` нет — один ближайший вариант). |
-| **Download speed boost** | Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных запросов до 12. |
 | **Premium (local)** | Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам. |
 | **Remove VideoAds** | Комментирует вызовы VideoAds.load() и VideoAds.show() — видео-реклама не загружается и не показывается. |
 | **Remove ads** | Отключает все источники рекламы: sponsored-сообщения, промо-загрузку, рекламу в ленте/поиске и видео-рекламу. |
