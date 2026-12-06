@@ -339,7 +339,7 @@
     if-eqz v0, :cond_ret
 
     new-instance v0, Landroid/text/SpannableStringBuilder;
-    const-string v1, "удалено "
+    const-string v1, "· удалено · "
     invoke-direct {v0, v1}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
 
     new-instance v1, Landroid/text/style/ForegroundColorSpan;
