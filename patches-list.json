@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.0.0",
+  "version": "1.9.1",
   "patches": [
     {
       "name": "1 Signature Killer",
@@ -174,7 +174,7 @@
     },
     {
       "name": "Build number 99999",
-      "description": "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения.AndroidManifest.xml22791android:versionCode",
+      "description": "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения.",
       "default": true,
       "category": null,
       "compatiblePackages": [

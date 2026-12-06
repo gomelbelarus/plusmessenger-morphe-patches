@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-06T09:36:05",
-  "description": "## [1.9.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-06)\n\n### ✨ New Features\n\n* удалить патч Download speed boost (ломал приложение) ([b3546d9](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/b3546d937c34ec0e16ba0892c219d1b55efad406))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.9.0/patches-1.9.0.mpp",
+  "created_at": "2026-12-06T09:53:44",
+  "description": "## [1.9.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.9.0...v1.9.1) (2026-12-06)\n\n### ⚠ BREAKING CHANGES\n\n* добавить патч Build number 99999\n\n### ✨ New Features\n\n* добавить патч Build number 99999 ([eaab1af](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/eaab1af795f2e20c9db277bbdd77db005d0b77c6))\n\n### 🐛 Bug Fixes\n\n* исправить синтаксическую ошибку в BuildNumberPatch (лишний обратный слэш) ([d036c98](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/d036c98e2225dfc92b842e0e1a72b95f4a8d2e79))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v1.9.1/patches-1.9.1.mpp",
   "signature_download_url": "",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
