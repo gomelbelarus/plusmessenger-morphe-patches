@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "patches": [
     {
-      "name": "1 Signature Killer",
-      "description": "Удаляет проверку подписи приложения (Signature Killer): хэш подписи всегда сравнивается с пустой строкой, IsClone: True никогда не появляется. Выполняется самым первым. Автор: Айфона нет (4PDA).",
+      "name": "01 Signature Killer",
+      "description": "Удаляет проверку подписи приложения (Signature Killer): хэш подписи всегда сравнивается с пустой строкой, IsClone: True никогда не появляется. Выполняется самым первым. Автор: Айфона нет (4PDA).7907B891941AХэш подписи не найден в w2a.p()String.contains не найден после хэша подписиLjava/lang/String;",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -37,8 +37,8 @@
       "options": []
     },
     {
-      "name": "Anti-delete",
-      "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. Автор: EgorKon (4PDA).",
+      "name": "02 Anti-delete",
+      "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. Автор: EgorKon (4PDA).\n                const/4 v0, 0x1\n                sput-boolean v0, $ANTI_DELETE_HELPER->allowDelete:Z\n            ",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -71,8 +71,8 @@
       "options": []
     },
     {
-      "name": "Anti-disappearing media",
-      "description": "Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.",
+      "name": "03 Anti-disappearing media",
+      "description": "Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.Не найден Lzpb.onAnimationEnd (закрывающая анимация SecretMediaViewer)Lzpb.onAnimationEnd не имеет кодаLjava/lang/Runnable;",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -105,8 +105,8 @@
       "options": []
     },
     {
-      "name": "Anti-screenshot",
-      "description": "Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения.",
+      "name": "04 Anti-screenshot",
+      "description": "Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения.Landroid/view/Window;addFlagssetFlagsconst/16 v${constInstr.registerA}, 0x0",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -139,8 +139,8 @@
       "options": []
     },
     {
-      "name": "App name Telegram",
-      "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.",
+      "name": "05 App name Telegram",
+      "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.res/values/strings.xml\n                <?xml version=",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -173,42 +173,8 @@
       "options": []
     },
     {
-      "name": "Build number 99999",
-      "description": "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.telegram.plus",
-          "name": "Plus Messenger",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#2AA3E6",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "13.4.3.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass channel restrictions",
-      "description": "Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна.",
+      "name": "06 Bypass channel restrictions",
+      "description": "Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна.\n                const-string v0, ",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -241,8 +207,8 @@
       "options": []
     },
     {
-      "name": "Bypass content restrictions",
-      "description": "Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false.",
+      "name": "07 Bypass content restrictions",
+      "description": "Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false.\n                const/4 v0, 0x0\n                return v0\n            ",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -275,8 +241,8 @@
       "options": []
     },
     {
-      "name": "Clean AndroidManifest",
-      "description": "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).",
+      "name": "08 Clean AndroidManifest",
+      "description": "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).Cleaning 🧹AndroidManifest.xml...",
       "default": true,
       "category": "Cleaning 🧹",
       "compatiblePackages": [
@@ -309,8 +275,8 @@
       "options": []
     },
     {
-      "name": "Clean resources",
-      "description": "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config (res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). Также меняет ссылку поддержки на t.me/DroidModded, подсказку цвета в редакторе темы на синий FF2196F3 и отключает домашнюю рекламу тем Plus. Автор: Айфона нет (4PDA).",
+      "name": "09 Clean resources",
+      "description": "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config (res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). Также меняет ссылку поддержки на t.me/DroidModded, подсказку цвета в редакторе ",
       "default": true,
       "category": "Cleaning 🧹",
       "compatiblePackages": [
@@ -343,8 +309,8 @@
       "options": []
     },
     {
-      "name": "Compress graphics",
-      "description": "Сжимает APK: удаляет дубликаты графики (drawable/mipmap) в ldpi/mdpi/hdpi/xhdpi/xxxhdpi и оставляет только xxhdpi (если xxhdpi нет — один ближайший вариант). Автор: Айфона нет (4PDA).",
+      "name": "10 Compress graphics",
+      "description": "Сжимает APK: удаляет дубликаты графики (drawable/mipmap) в ldpi/mdpi/hdpi/xhdpi/xxxhdpi и оставляет только xxhdpi (если xxhdpi нет — один ближайший вариант). Автор: Айфона нет (4PDA).res/**CompressGraphicsУдалено дубликатов графики: $deleted",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -377,8 +343,8 @@
       "options": []
     },
     {
-      "name": "Premium (local)",
-      "description": "Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам.",
+      "name": "11 Remove VideoAds",
+      "description": "Комментирует вызовы VideoAds.load() и VideoAds.show() — видео-реклама не загружается и не показывается.Lorg/telegram/messenger/video/VideoAds;loadshownop",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -411,8 +377,8 @@
       "options": []
     },
     {
-      "name": "Remove VideoAds",
-      "description": "Комментирует вызовы VideoAds.load() и VideoAds.show() — видео-реклама не загружается и не показывается.",
+      "name": "12 Remove ads",
+      "description": "Отключает загрузку промо-данных: getPromoData (Lco8.W) переписывается в return-void, спонсорские сообщения не запрашиваются.return-void",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -445,8 +411,8 @@
       "options": []
     },
     {
-      "name": "Remove ads",
-      "description": "Отключает загрузку промо-данных: getPromoData (Lco8.W) переписывается в return-void, спонсорские сообщения не запрашиваются.",
+      "name": "13 Replace resources",
+      "description": "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA).$RESOURCES_ROOT/$pathВ патче нет ресурса $pathfiles.txt",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -479,8 +445,8 @@
       "options": []
     },
     {
-      "name": "Replace resources",
-      "description": "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA).",
+      "name": "14 Ukrainian to Russian language",
+      "description": "При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale).Не найден mgk.a(Locale) — загрузчик файлов локализацииlocalization_uk.binlocalization_ru.bin",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -513,8 +479,8 @@
       "options": []
     },
     {
-      "name": "Ukrainian to Russian language",
-      "description": "При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale).",
+      "name": "15 Premium (local)",
+      "description": "Локальный премиум: поле TLRPC\\$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам.premiumpremium",
       "default": true,
       "category": null,
       "compatiblePackages": [
