@@ -5,6 +5,8 @@ package app.plus.patches.content
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
 import app.plus.patches.shared.LayoutParamsFlagsFingerprint
 import app.plus.patches.shared.WindowSecureFlagFingerprint
@@ -99,11 +101,22 @@ val telegramScreenshotPermissionPatch = bytecodePatch(
         }
 
         // ─── Часть 3: or-int/lit16 vX, vY, 0x2000 → or-int/lit16 vX, vY, 0x0 ──
-        // Сканируем все классы напрямую — fingerprint с custom-фильтром без
-        // definingClass не работает в Morphe (не может найти метод для применения).
+        // Сканируем все классы через глобальный classDefForEach — fingerprint с
+        // custom-фильтром без definingClass не работает в Morphe (0 совпадений).
+        // Класс делаем мутируемым только при наличии совпадений, чтобы не
+        // перетягивать все классы APK в MutableClass (память на устройстве).
         var orIntCount = 0
-        patcher.classes.forEach { classDef ->
-            classDef.methods.forEach { method ->
+        classDefForEach { classDef ->
+            // Проверка: есть ли в классе хотя бы один or-int/lit16 с 0x2000
+            val hasMatch = classDef.methods.any { method ->
+                method.implementation?.instructions?.any { instr ->
+                    instr.opcode == Opcode.OR_INT_LIT16 &&
+                        (instr as? Instruction31i)?.narrowLiteral == 0x2000
+                } == true
+            }
+            if (!hasMatch) return@classDefForEach
+
+            mutableClassDefBy(classDef).methods.forEach { method ->
                 val instructions = method.implementation?.instructions?.toList() ?: return@forEach
                 instructions.indices.filter { index ->
                     val instr = instructions[index]
