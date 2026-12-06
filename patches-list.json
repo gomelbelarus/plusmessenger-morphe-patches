@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "patches": [
     {
       "name": "1 Signature Killer",
@@ -141,6 +141,40 @@
     {
       "name": "App name Telegram",
       "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.telegram.plus",
+          "name": "Plus Messenger",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2AA3E6",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.4.3.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Build number 99999",
+      "description": "Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения.AndroidManifest.xml22791android:versionCode",
       "default": true,
       "category": null,
       "compatiblePackages": [

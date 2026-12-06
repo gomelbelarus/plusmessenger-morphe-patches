@@ -61,10 +61,10 @@ Morphe Manager сам скачивает последний релиз (`patches
 
 ## 🩹 Patches list
 
-> [v1.9.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.9.0) · `main` · **15 patches**
+> [v2.0.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.0.0) · `main` · **16 patches**
 
 <details>
-<summary><strong>Plus Messenger</strong> · 15 patches</summary>
+<summary><strong>Plus Messenger</strong> · 16 patches</summary>
 
 🎯 **Supported versions:**
 
@@ -79,6 +79,7 @@ Morphe Manager сам скачивает последний релиз (`patches
 | **Anti-disappearing media** | Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений. |
 | **Anti-screenshot** | Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения. |
 | **App name Telegram** | Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml. |
+| **Build number 99999** | Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения. |
 | **Bypass channel restrictions** | Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна. |
 | **Bypass content restrictions** | Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards и чтения Message.noforwards фиксируются в false. |
 | **Clean AndroidManifest** | Убирает рекламные разрешения (`AD_ID`, `ACCESS_ADSERVICES_*`), библиотеку `android.ext.adservices` и меняет API-ключ Google в манифесте. |

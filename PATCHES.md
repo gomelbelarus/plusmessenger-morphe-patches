@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.9.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.0.0** (`main`) · **16 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -15,6 +15,7 @@
 | **Anti-disappearing media** | Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.Не найден Lzpb.onAnimationEnd (закрывающая анимация SecretMediaViewer)Lzpb.onAnimationEnd не имеет кодаLjava/lang/Runnable; |
 | **Anti-screenshot** | Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения.Landroid/view/Window;addFlagssetFlagsconst/16 v${constInstr.registerA}, 0x0 |
 | **App name Telegram** | Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.res/values/strings.xml &lt;?xml version= |
+| **Build number 99999** | Всегда задаёт номер сборки (versionCode) равный 99999 в AndroidManifest.xml, независимо от исходного versionCode приложения.AndroidManifest.xml22791android:versionCode |
 | **Bypass channel restrictions** | Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна. const-string v0, |
 | **Bypass content restrictions** | Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false. const/4 v0, 0x0 return v0 |
 | **Clean AndroidManifest** | Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).Cleaning 🧹AndroidManifest.xml... |
