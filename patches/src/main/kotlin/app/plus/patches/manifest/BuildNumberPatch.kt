@@ -3,13 +3,21 @@
 
 package app.plus.patches.manifest
 
-import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
-import org.w3c.dom.Element
 
 private const val FORCED_VERSION_CODE = "99999"
 
+/**
+ * Нумерация сборки (versionCode) — атрибут корневого элемента <manifest>:
+ * <manifest android:versionCode="22791" ...>
+ *
+ * Патч использует binary-aware API [resourceXml], который редактирует
+ * compiled AndroidManifest.xml напрямую в бинарной форме и корректно
+ * кодирует значение как типизированный integer (isTypedValue), поэтому
+ * android:versionCode принимает значение 99999.
+ */
 @Suppress("unused")
 val buildNumberPatch = patch(
     name = "Build number 99999",
@@ -20,11 +28,8 @@ val buildNumberPatch = patch(
     compatibleWith(COMPATIBILITY_PLUS)
 
     execute {
-        document("AndroidManifest.xml").use { document ->
-            // versionCode — атрибут корневого элемента <manifest>:
-            // <manifest android:versionCode="22791" ...>
-            val manifest: Element = document.documentElement
-            manifest.setAttribute("android:versionCode", FORCED_VERSION_CODE)
+        resourceXml("AndroidManifest.xml").use { xml ->
+            xml.root.setAttribute("android:versionCode", FORCED_VERSION_CODE)
         }
     }
 }

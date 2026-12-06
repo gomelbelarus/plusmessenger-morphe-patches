@@ -61,7 +61,7 @@ Morphe Manager сам скачивает последний релиз (`patches
 
 ## 🩹 Patches list
 
-> [v2.0.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.0.0) · `main` · **16 patches**
+> [v2.1.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.1.0) · `main` · **16 patches**
 
 <details>
 <summary><strong>Plus Messenger</strong> · 16 patches</summary>
