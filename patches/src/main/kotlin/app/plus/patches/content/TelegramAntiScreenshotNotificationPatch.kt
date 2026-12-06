@@ -42,7 +42,13 @@ val telegramAntiScreenshotNotificationPatch = bytecodePatch(
         }.instructions.toList()
 
         // Инструкция NEW_INSTANCE TL_messages_sendScreenshotNotification — начало
-        // ветки уведомления.
+        // ветки уведомления. Объект уведомления создаётся в регистре v4; на него
+        // позже ссылается общий хвост (:goto_252 — iput-wide v1, v4, ...->random_id
+        // и move-object v1, v4 для N()). Поэтому прыжок должен быть сделан ПОСЛЕ
+        // new-instance + invoke-direct <init> (notificationIndex + 2), а не в
+        // notificationIndex: вставка до new-instance пропускает создание v4,
+        // и хвост получает неинициализированный регистр → запись по мусорному
+        // указателю → краш/висение приложения.
         val notificationIndex = instructions.indexOfFirst { instruction ->
             instruction.opcode == Opcode.NEW_INSTANCE &&
                 ((instruction as ReferenceInstruction).reference as TypeReference).type ==
@@ -50,6 +56,9 @@ val telegramAntiScreenshotNotificationPatch = bytecodePatch(
         }
         require(notificationIndex >= 0) {
             "NEW_INSTANCE TL_messages_sendScreenshotNotification не найден"
+        }
+        require(notificationIndex + 1 < instructions.size) {
+            "После new-instance TL_messages_sendScreenshotNotification нет invoke-direct <init>"
         }
 
         // Общий хвост — следующая NEW_INSTANCE TL_messageService после ветки уведомления.
@@ -62,7 +71,7 @@ val telegramAntiScreenshotNotificationPatch = bytecodePatch(
         val tailInstruction = instructions[tailIndex]
 
         method.addInstructionsWithLabels(
-            notificationIndex,
+            notificationIndex + 2,
             "goto :morphe_skip_screenshot_notification",
             ExternalLabel("morphe_skip_screenshot_notification", tailInstruction),
         )
