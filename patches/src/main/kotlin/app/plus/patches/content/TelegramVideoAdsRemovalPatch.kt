@@ -21,7 +21,7 @@ import app.plus.patches.shared.VideoAdsCallFingerprint
  */
 @Suppress("unused")
 val telegramVideoAdsRemovalPatch = bytecodePatch(
-    name = "Удаление видеорекламы",
+    name = "Remove VideoAds",
     description = "Комментирует вызовы VideoAds.load() и VideoAds.show() — видео-реклама не загружается и не показывается.",
     default = true,
 ) {
