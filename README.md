@@ -61,7 +61,7 @@ Morphe Manager сам скачивает последний релиз (`patches
 
 ## 🩹 Patches list
 
-> [v2.2.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.2.0) · `main` · **15 patches**
+> [v2.3.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.3.0) · `main` · **15 patches**
 
 <details>
 <summary><strong>Plus Messenger</strong> · 15 patches</summary>
@@ -75,7 +75,7 @@ Morphe Manager сам скачивает последний релиз (`patches
 | 💊 Patch | 📜 Description |
 | --- | --- |
 | **01 Signature Killer** | Удаляет проверку подписи приложения (Signature Killer, как в MT Manager): хэш подписи всегда сравнивается с пустой строкой, «IsClone: True» никогда не появляется. Выполняется самым первым. |
-| **02 Anti-delete** | Вечное анти-удаление: удалённые собеседником сообщения остаются в чате с пометкой «удалено · ». Пометка имеет **серый фон** (`BackgroundColorSpan 0xFFCCCCCC`), поэтому видна на красных темах. Лимит 3000 ID. Автор smali-патча: **EgorKon, 4PDA**. |
+| **02 Anti-delete** | Вечное анти-удаление: удалённые собеседником сообщения остаются в чате с пометкой «удалено ». Пометка имеет **серый фон** (`BackgroundColorSpan 0xFFCCCCCC`), поэтому видна на красных темах. Лимит 3000 ID. Автор smali-патча: **EgorKon, 4PDA**. |
 | **03 Anti-disappearing media** | Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений. |
 | **04 Anti-screenshot** | Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения. |
 | **05 App name Telegram** | Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml. |
