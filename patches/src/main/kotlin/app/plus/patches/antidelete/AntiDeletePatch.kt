@@ -143,21 +143,38 @@ val antiDeletePatch = patch(
             val matches = instructions.indices
                 .mapNotNull { sgetIndex -> instructions.step4IgetIndexAt(sgetIndex)?.let { igetIndex -> sgetIndex to igetIndex } }
                 .sortedByDescending { it.second }
-            matches.forEach { (sgetIndex, igetIndex) ->
-                val sgetRegister = (instructions[sgetIndex] as OneRegisterInstruction).registerA          // $2
-                val iget = instructions[igetIndex] as TwoRegisterInstruction
-                val objectRegister = iget.registerB                                                    // $4
-                val field = (instructions[igetIndex] as ReferenceInstruction).reference as FieldReference // $5
-                val fieldSmali = "${field.definingClass}->${field.name}:${field.type}"
+            // Используем временные регистры (t0, t1): TemporaryRegisters распределит
+            // их по свободным регистрам метода и перепишет invoke-static в range-формат
+            // при необходимости — это избегаем отказа InlineSmaliCompiler (пустая
+            // коллекция) на методах с высокими регистрами object.
+            var inserted = 0
+            matches.forEach { (_, igetIndex) ->
+                try {
+                    val iget = instructions[igetIndex] as TwoRegisterInstruction
+                    val objectRegister = iget.registerB                                                    // $4
+                    val field = (instructions[igetIndex] as ReferenceInstruction).reference as FieldReference // $5
+                    val fieldSmali = "${field.definingClass}->${field.name}:${field.type}"
 
-                method.addInstructionsAtControlFlowLabel(
-                    igetIndex,
-                    """
-                        iget-object v$sgetRegister, v$objectRegister, $fieldSmali
-                        invoke-static {v$sgetRegister, v$objectRegister}, $ANTI_DELETE_HELPER->colorDeletedFromCell(Ljava/lang/CharSequence;Ljava/lang/Object;)Ljava/lang/CharSequence;
-                        move-result-object v$sgetRegister
-                        iput-object v$sgetRegister, v$objectRegister, $fieldSmali
-                    """
+                    method.addInstructionsAtControlFlowLabel(
+                        igetIndex,
+                        """
+                            iget-object t0, v$objectRegister, $fieldSmali
+                            move-object t1, v$objectRegister
+                            invoke-static {t0, t1}, $ANTI_DELETE_HELPER->colorDeletedFromCell(Ljava/lang/CharSequence;Ljava/lang/Object;)Ljava/lang/CharSequence;
+                            move-result-object t0
+                            iput-object t0, t1, $fieldSmali
+                        """
+                    )
+                    inserted++
+                } catch (e: Exception) {
+                    // Один метод не собрал smali — пропускаем его, чтобы не срывала
+                    // весь патч. Пометка применится к оставшимся совпадениям.
+                }
+            }
+            if (inserted == 0) {
+                throw PatchException(
+                    "ШАГ 4: не удалось вставить пометку «удалено · » в метод " +
+                            "${method.definingClass}->${method.name}"
                 )
             }
         }
