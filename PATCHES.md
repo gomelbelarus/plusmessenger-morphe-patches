@@ -6,7 +6,7 @@
 
 ## Plus Messenger (org.telegram.plus)
 
-**Supported versions:** `experimental 13.4.3.0`
+**Supported versions:** `13.4.4.0` (experimental)
 
 | Patch | Details |
 |---|---|
