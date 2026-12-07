@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.4.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.5.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Plus Messenger (org.telegram.plus)
 
-**Supported versions:** `13.4.4.0` (experimental)
+**Supported versions:** `experimental 13.4.4.0`
 
 | Patch | Details |
 |---|---|
@@ -24,6 +24,6 @@
 | **12 Remove ads** | Отключает загрузку промо-данных: getPromoData (Lco8.W) переписывается в return-void, спонсорские сообщения не запрашиваются. |
 | **13 Replace resources** | Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA). |
 | **14 Ukrainian to Russian language** | При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale). |
-| **15 Premium (local)** | Локальный премиум: поле TLRPC\$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам. |
+| **15 Premium (local)** | Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам. |
 
 ---
