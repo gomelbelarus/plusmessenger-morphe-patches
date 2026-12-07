@@ -47,15 +47,20 @@ val telegramBypassContentRestrictionsPatch = bytecodePatch(
                 return v0
             """)
         }
+        // В 13.4.4.0 MessageObject.w()/w5() — это canForward: возвращают true,
+        // если пересылка разрешена (внутри читают Message.noforwards и возвращают
+        // false при запрете). Чтобы снять запрет пересылки, фиксируем их в true.
+        // (В старых версиях эти методы были обратными — no-forwards-предикатами,
+        // отсюда в 13.4.4.0 фиксация в false сломала кнопку пересылки.)
         MessageObjectNoForwardsV5Fingerprint.methodOrNull?.apply {
             addInstructions(0, """
-                const/4 v0, 0x0
+                const/4 v0, 0x1
                 return v0
             """)
         }
         MessageObjectNoForwardsWFingerprint.methodOrNull?.apply {
             addInstructions(0, """
-                const/4 v0, 0x0
+                const/4 v0, 0x1
                 return v0
             """)
         }
