@@ -19,10 +19,10 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x2AA3E6,
         targets = listOf(
-            // Проверено на plus-armStandalone 13.4.3.0 (22791).
+            // Проверено на plus-armStandalone 13.4.4.0.
             // Mark as Experimental so Morphe Manager shows «Экспериментальный» badge
             // instead of «Рекомендуемый» for all patches.
-            AppTarget(version = "13.4.3.0", isExperimental = true),
+            AppTarget(version = "13.4.4.0", isExperimental = true),
             // Остальные версии — экспериментально (фингерпринты не завязаны на обфускацию).
             AppTarget(version = null, isExperimental = true)
         )

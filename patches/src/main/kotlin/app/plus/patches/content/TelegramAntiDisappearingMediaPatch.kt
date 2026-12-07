@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  * окончании анимации вызывается Runnable D0 — callback уничтожения секретного
  * медиа (удаление файла и скрытие сообщения). Патч обараивает каждый вызов
  * Runnable.run(): перед выполнением читаем MessageObject из поля
- * SecretMediaViewer.w0 и, если это секретное медиа (Lif8.p4 — isSecretMedia),
+ * SecretMediaViewer.w0 и, если это секретное медиа (Lff8.p4 — isSecretMedia),
  * пропускает callback (но поле D0 всё равно обнуляется, чтобы callback не
  * сработал повторно). Файл и сообщение остаются в хранилище.
  */
@@ -76,7 +76,7 @@ val telegramAntiDisappearingMediaPatch = bytecodePatch(
             val viewer = (instructions[viewerIndex] as TwoRegisterInstruction).registerB
 
             // Вставляем проверку BEFORE invoke: читаем MessageObject из поля w0,
-            // если медиа секретное (if8.p4), пропускаем вызов run() через ExternalLabel
+            // если медиа секретное (ff8.p4), пропускаем вызов run() через ExternalLabel
             // после invoke. Если не секретное — падаем через :morphe_ad_run_callback
             // к original invoke. Читаем w0 заново в блоке — гарантирует, что v0
             // корректно заполнен даже если stock iget-object был оптимизирован.
@@ -86,9 +86,9 @@ val telegramAntiDisappearingMediaPatch = bytecodePatch(
             method.addInstructionsWithLabels(
                 runIndex,
                 """
-                    iget-object v0, v$viewer, Lorg/telegram/ui/SecretMediaViewer;->w0:Lif8;
+                    iget-object v0, v$viewer, Lorg/telegram/ui/SecretMediaViewer;->w0:Lff8;
                     if-eqz v0, :morphe_ad_run_callback
-                    invoke-virtual {v0}, Lif8;->p4()Z
+                    invoke-virtual {v0}, Lff8;->p4()Z
                     move-result v0
                     if-nez v0, :morphe_ad_skip_callback
                     :morphe_ad_run_callback

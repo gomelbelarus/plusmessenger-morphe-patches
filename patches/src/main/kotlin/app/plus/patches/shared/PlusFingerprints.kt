@@ -22,7 +22,7 @@ import com.android.tools.smali.dexlib2.Opcode
 // Lzpb.onAnimationEnd — закрывающая анимация SecretMediaViewer: по окончании
 // вызывает Runnable D0 (callback уничтожения секретного медиа).
 internal object SecretMediaCloseListenerFingerprint : Fingerprint(
-    definingClass = "Lzpb;",
+    definingClass = "Lbqb;",
     name = "onAnimationEnd",
     returnType = "V",
     parameters = listOf("Landroid/animation/Animator;"),
@@ -44,10 +44,10 @@ internal object SecretMediaCloseListenerFingerprint : Fingerprint(
 // Lwzb.l0 — обработка действий сообщений; в ветке TL_messageActionScreenshotTaken
 // строит запрос TL_messages_sendScreenshotNotification (уведомление о снимке).
 internal object ScreenshotNotificationSenderFingerprint : Fingerprint(
-    definingClass = "Lwzb;",
+    definingClass = "Lyzb;",
     name = "l0",
     returnType = "Z",
-    parameters = listOf("J", "Lif8;", "Z"),
+    parameters = listOf("J", "Lff8;", "Z"),
     filters = listOf(
         methodCall(
             definingClass = "Lorg/telegram/tgnet/TLRPC\$TL_messages_sendScreenshotNotification;",
@@ -60,7 +60,7 @@ internal object ScreenshotNotificationSenderFingerprint : Fingerprint(
 // ─── Bypass channel restrictions ───────────────────────────────────────────
 // Lco8.W1(ArrayList)String — getRestrictionReason (читает restriction_reason).
 internal object GetRestrictionReasonFingerprint : Fingerprint(
-    definingClass = "Lco8;",
+    definingClass = "Lzn8;",
     name = "W1",
     returnType = "Ljava/lang/String;",
     parameters = listOf("Ljava/util/ArrayList;"),
@@ -69,8 +69,8 @@ internal object GetRestrictionReasonFingerprint : Fingerprint(
 
 // Lco8.b3(ArrayList)Z — isSensitive (проверка RestrictionReason: reason/platform).
 internal object MessagesControllerIsSensitiveFingerprint : Fingerprint(
-    definingClass = "Lco8;",
-    name = "b3",
+    definingClass = "Lzn8;",
+    name = "c3",
     returnType = "Z",
     parameters = listOf("Ljava/util/ArrayList;"),
     filters = listOf(
@@ -84,8 +84,8 @@ internal object MessagesControllerIsSensitiveFingerprint : Fingerprint(
 
 // Lif8.t4()Z — MessageObject.isSensitive (читает message.restriction_reason).
 internal object MessageObjectIsSensitiveFingerprint : Fingerprint(
-    definingClass = "Lif8;",
-    name = "t4",
+    definingClass = "Lff8;",
+    name = "u4",
     returnType = "Z",
     filters = listOf(
         fieldAccess(
@@ -99,8 +99,8 @@ internal object MessageObjectIsSensitiveFingerprint : Fingerprint(
 
 // Lco8.F5()Z — showSensitiveContent (читает contentSettings.sensitive_enabled).
 internal object ShowSensitiveContentFingerprint : Fingerprint(
-    definingClass = "Lco8;",
-    name = "F5",
+    definingClass = "Lzn8;",
+    name = "H5",
     returnType = "Z",
     filters = listOf(
         fieldAccess(
@@ -114,8 +114,8 @@ internal object ShowSensitiveContentFingerprint : Fingerprint(
 
 // Lco8.D5(String, ActionBar/e)V — showCantOpenAlert (окно «ChannelCantOpenBannedByAdmin»).
 internal object ShowCantOpenAlertFingerprint : Fingerprint(
-    definingClass = "Lco8;",
-    name = "D5",
+    definingClass = "Lzn8;",
+    name = "F5",
     returnType = "V",
     parameters = listOf("Ljava/lang/String;", "Lorg/telegram/ui/ActionBar/e;"),
     filters = listOf(string("ChannelCantOpenBannedByAdmin")),
@@ -123,13 +123,13 @@ internal object ShowCantOpenAlertFingerprint : Fingerprint(
 
 // Lco8.M(Bundle, ActionBar/e, Lif8, Le22)Z — checkCanOpenChat.
 internal object CheckCanOpenChatFingerprint : Fingerprint(
-    definingClass = "Lco8;",
+    definingClass = "Lzn8;",
     name = "M",
     returnType = "Z",
     parameters = listOf(
         "Landroid/os/Bundle;",
         "Lorg/telegram/ui/ActionBar/e;",
-        "Lif8;",
+        "Lff8;",
         "Le22;",
     ),
     filters = listOf(
@@ -144,7 +144,7 @@ internal object CheckCanOpenChatFingerprint : Fingerprint(
 // ─── Bypass content restrictions (no-forwards) ─────────────────────────────
 // Lco8.F2(Chat)Z — isChatNoForwards.
 internal object IsChatNoForwardsFingerprint : Fingerprint(
-    definingClass = "Lco8;",
+    definingClass = "Lzn8;",
     name = "F2",
     returnType = "Z",
     parameters = listOf("Lorg/telegram/tgnet/TLRPC\$Chat;"),
@@ -159,8 +159,8 @@ internal object IsChatNoForwardsFingerprint : Fingerprint(
 
 // Lco8.j3(UserFull)Z — isUserNoForwards.
 internal object IsUserNoForwardsFingerprint : Fingerprint(
-    definingClass = "Lco8;",
-    name = "j3",
+    definingClass = "Lzn8;",
+    name = "k3",
     returnType = "Z",
     parameters = listOf("Lorg/telegram/tgnet/TLRPC\$UserFull;"),
     filters = listOf(
@@ -174,8 +174,8 @@ internal object IsUserNoForwardsFingerprint : Fingerprint(
 
 // Lif8.v5()Z / Lif8.w()Z — MessageObject-level noforwards predicates.
 internal object MessageObjectNoForwardsV5Fingerprint : Fingerprint(
-    definingClass = "Lif8;",
-    name = "v5",
+    definingClass = "Lff8;",
+    name = "w5",
     returnType = "Z",
     filters = listOf(
         fieldAccess(
@@ -187,7 +187,7 @@ internal object MessageObjectNoForwardsV5Fingerprint : Fingerprint(
 )
 
 internal object MessageObjectNoForwardsWFingerprint : Fingerprint(
-    definingClass = "Lif8;",
+    definingClass = "Lff8;",
     name = "w",
     returnType = "Z",
     filters = listOf(
@@ -201,8 +201,8 @@ internal object MessageObjectNoForwardsWFingerprint : Fingerprint(
 
 // Lafb.T0()Z — читает Message.noforwards.
 internal object MessageNoForwardsReaderFingerprint : Fingerprint(
-    definingClass = "Lafb;",
-    name = "T0",
+    definingClass = "Lvi1;",
+    name = "run",
     returnType = "Z",
     filters = listOf(
         fieldAccess(
@@ -216,8 +216,8 @@ internal object MessageNoForwardsReaderFingerprint : Fingerprint(
 // ─── Bypass integrity check ─────────────────────────────────────────────────
 // Lfhd.c(File)Z — проверка подписи APK (SHA-256 сертификата, «APK has more than one signature»).
 internal object ApkSignatureVerificationFingerprint : Fingerprint(
-    definingClass = "Lfhd;",
-    name = "c",
+    definingClass = "Lhhd;",
+    name = "a",
     returnType = "Z",
     parameters = listOf("Ljava/io/File;"),
     filters = listOf(
@@ -228,7 +228,7 @@ internal object ApkSignatureVerificationFingerprint : Fingerprint(
 
 // Lfo7.u1 — SafetyNet: JSONObject.optBoolean("basicIntegrity"/"ctsProfileMatch").
 internal object SafetyNetCheckFingerprint : Fingerprint(
-    definingClass = "Lfo7;",
+    definingClass = "Lyn7;",
     name = "u1",
     returnType = "V",
     filters = listOf(
@@ -245,8 +245,8 @@ internal object SafetyNetCheckFingerprint : Fingerprint(
 // ─── Remove ads ───────────────────────────────────────────────────────────
 // Lco8.c3()Z — isSponsoredDisabled (читает UserFull.sponsored_enabled).
 internal object IsSponsoredDisabledFingerprint : Fingerprint(
-    definingClass = "Lco8;",
-    name = "c3",
+    definingClass = "Lzn8;",
+    name = "d3",
     returnType = "Z",
     filters = listOf(
         fieldAccess(
@@ -259,9 +259,9 @@ internal object IsSponsoredDisabledFingerprint : Fingerprint(
 
 // Lco8.f2(J) — getSponsoredMessages (создает TL_messages_getSponsoredMessages).
 internal object GetSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lco8;",
+    definingClass = "Lzn8;",
     name = "f2",
-    returnType = "Lzn8;",
+    returnType = "Lwn8;",
     parameters = listOf("J"),
     filters = listOf(
         methodCall(
@@ -274,7 +274,7 @@ internal object GetSponsoredMessagesFingerprint : Fingerprint(
 
 // Lco8.W(Z)V — загрузка «промо» (TL_help_getPromoData).
 internal object GetPromoDataFingerprint : Fingerprint(
-    definingClass = "Lco8;",
+    definingClass = "Lzn8;",
     name = "W",
     returnType = "V",
     parameters = listOf("Z"),
@@ -289,8 +289,8 @@ internal object GetPromoDataFingerprint : Fingerprint(
 
 // Lsz8.e1(V) — реклама в ленте/поиске (TL_feed_getSponsoredMessages).
 internal object GetFeedSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lsz8;",
-    name = "e1",
+    definingClass = "Loc8;",
+    name = "i1",
     returnType = "V",
     filters = listOf(
         methodCall(
