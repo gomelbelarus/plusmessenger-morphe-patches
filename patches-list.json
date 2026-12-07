@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.4.1-dev.1",
+  "version": "2.5.0",
   "patches": [
     {
       "name": "01 Signature Killer",
@@ -19,13 +19,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -57,13 +50,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -87,13 +73,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -125,13 +104,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -155,13 +127,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -193,13 +158,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -223,13 +181,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -261,13 +212,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -291,13 +235,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -329,13 +266,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -359,13 +289,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -397,13 +320,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -427,13 +343,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
@@ -465,13 +374,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -495,13 +397,6 @@
           "targets": [
             {
               "version": "13.4.4.0",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": null,
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
