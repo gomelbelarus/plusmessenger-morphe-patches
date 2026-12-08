@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-08T09:09:21",
-  "description": "## [2.6.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.6.0...v2.6.1) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* remove orphaned fingerprints for deleted patches ([32ac5c2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/32ac5c2c76bcff89ba2243679d79ffbd2b2003cc))\n* remove patches 03, 06, 07 and renumber remaining patches ([c356d56](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/c356d56baab141230f47f92947abd015aa497f41))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.6.1/patches-2.6.1.mpp",
+  "created_at": "2026-12-08T09:13:38",
+  "description": "## [2.6.2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.6.1...v2.6.2) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* update README patch count to 12 after removing patches 03, 06, 07 ([010b0e8](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/010b0e8069235899e11f5d4c001775a9b131d114))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.6.2/patches-2.6.2.mpp",
   "signature_download_url": "",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
