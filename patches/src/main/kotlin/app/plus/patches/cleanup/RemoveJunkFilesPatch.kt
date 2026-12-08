@@ -93,7 +93,7 @@ internal object Ln0aChannelLinkFingerprint : Fingerprint(
 
 @Suppress("unused")
 val removeJunkFilesPatch = patch(
-    name = "09 Clean resources",
+    name = "06 Clean resources",
     description = "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, " +
             "служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, " +
             "DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config " +
