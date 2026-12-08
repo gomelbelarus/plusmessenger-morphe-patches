@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/gomelbelarus/plusmessenger-morphe-patches/stargazers"><img src="https://img.shields.io/github/stars/gomelbelarus/plusmessenger-morphe-patches?label=STARS&style=flat-square&color=D4A72C" alt="Stars"></a>
-  <img src="https://img.shields.io/badge/PATCHES-15-D05A9B?style=flat-square" alt="Patches">
+  <img src="https://img.shields.io/badge/PATCHES-12-D05A9B?style=flat-square" alt="Patches">
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 Набор патчей для **Plus Messenger** (`org.telegram.plus`) под Morphe
 (morphe-patcher 2.8.2, gradle-плагин `app.morphe.patches` 2.1.2). База — **Plus Messenger 13.4.4.0**.
 
-Состоит из **15 патчей**: 9 переориентировано на якоря сборки 13.4.4.0,
+Состоит из **12 патчей**: 6 переориентировано на якоря сборки 13.4.4.0,
 ещё 4 — очистные, созданные с нуля, и 2 новых — имя приложения и язык.
 Все места в коде находятся
 **фингерпринтами** (по TL-классам, строкам и сигнатурам), а не по обфусцированным именам
@@ -121,7 +121,7 @@ java -cp morphe-desktop-all.jar com.android.tools.smali.smali.Main assemble \
 * Если после обновления Plus Messenger патч падает с `PatchException` или с ошибкой фингерпринта,
   значит, код в этом месте изменился. Пришлите новый smali — поправлю.
 * Проверено: Plus Messenger **13.4.4.0**, пакет `org.telegram.plus`.
-  Применились все **15 патчей**, а изменения в dex, манифесте и ресурсах сверены вручную.
+  Применились все **12 патчей**, а изменения в dex, манифесте и ресурсах сверены вручную.
 * Патчи **Clean AndroidManifest**, **Replace resources**, **Compress graphics** и
   **Clean resources** — очистные и идут в конце списка.
 * «Clean resources»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp
