@@ -22,10 +22,10 @@ import com.android.tools.smali.dexlib2.Opcode
 // Lwzb.l0 — обработка действий сообщений; в ветке TL_messageActionScreenshotTaken
 // строит запрос TL_messages_sendScreenshotNotification (уведомление о снимке).
 internal object ScreenshotNotificationSenderFingerprint : Fingerprint(
-    definingClass = "Lw1c;",
+    definingClass = "Lx1c;",
     name = "l0",
     returnType = "Z",
-    parameters = listOf("J", "Lcg8;", "Z"),
+    parameters = listOf("J", "Lbg8;", "Z"),
     filters = listOf(
         methodCall(
             definingClass = "Lorg/telegram/tgnet/TLRPC\$TL_messages_sendScreenshotNotification;",
@@ -67,7 +67,7 @@ internal object SafetyNetCheckFingerprint : Fingerprint(
 // ─── Remove ads ───────────────────────────────────────────────────────────
 // Lco8.c3()Z — isSponsoredDisabled (читает UserFull.sponsored_enabled).
 internal object IsSponsoredDisabledFingerprint : Fingerprint(
-    definingClass = "Lvo8;",
+    definingClass = "Luo8;",
     name = "d3",
     returnType = "Z",
     filters = listOf(
@@ -81,9 +81,9 @@ internal object IsSponsoredDisabledFingerprint : Fingerprint(
 
 // Lco8.f2(J) — getSponsoredMessages (создает TL_messages_getSponsoredMessages).
 internal object GetSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lvo8;",
+    definingClass = "Luo8;",
     name = "f2",
-    returnType = "Lso8;",
+    returnType = "Lro8;",
     parameters = listOf("J"),
     filters = listOf(
         methodCall(
@@ -96,7 +96,7 @@ internal object GetSponsoredMessagesFingerprint : Fingerprint(
 
 // Lco8.W(Z)V — загрузка «промо» (TL_help_getPromoData).
 internal object GetPromoDataFingerprint : Fingerprint(
-    definingClass = "Lvo8;",
+    definingClass = "Luo8;",
     name = "W",
     returnType = "V",
     parameters = listOf("Z"),
@@ -111,7 +111,7 @@ internal object GetPromoDataFingerprint : Fingerprint(
 
 // Lsz8.e1(V) — реклама в ленте/поиске (TL_feed_getSponsoredMessages).
 internal object GetFeedSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lq09;",
+    definingClass = "Lo09;",
     name = "G1",
     returnType = "V",
     filters = listOf(
