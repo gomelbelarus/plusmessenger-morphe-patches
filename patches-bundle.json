@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-11T20:23:46",
-  "description": "## [2.7.4](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.3...v2.7.4) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* ✨ New 13.4.6.0 ([9f9e4d2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/9f9e4d2b1a266e91ec0adde28f0db32627bfc9d0))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.4/patches-2.7.4.mpp",
+  "created_at": "2026-12-11T20:42:41",
+  "description": "## [2.7.5](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.4...v2.7.5) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* 🔧 Fix Signature Killer fingerprint ([48ef68d](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/48ef68db4a7d79b5ba57479be6c11f70c518831c))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.5/patches-2.7.5.mpp",
   "signature_download_url": "",
-  "version": "2.7.4",
+  "version": "2.7.5",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
