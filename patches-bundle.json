@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-11T08:39:52",
-  "description": "## [2.7.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.0...v2.7.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* adapt fingerprints to Plus Messenger 13.4.6.0 new build (v2.7.1) ([9b4c2b6](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/9b4c2b60e4a8dc9e639041d8a83c6ec027bc4290))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.1/patches-2.7.1.mpp",
+  "created_at": "2026-12-11T10:30:50",
+  "description": "## [2.7.2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.1...v2.7.2) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* ✨ Updated Russian localization ([f255ece](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/f255ecefe8bebc5eb1ec2aa4888481e5d243798a))\n* 🐛 Bug fix ([2617ad3](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/2617ad39746321c8dc682c3cbe5a05b9773f3445))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.2/patches-2.7.2.mpp",
   "signature_download_url": "",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
