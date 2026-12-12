@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-12T03:14:29",
-  "description": "## [2.7.6](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.5...v2.7.6) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* ✨ New 13.4.6.0 ([1bbbbf6](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/1bbbbf688fff04f4cc21fbec33db55ee4ad9d8b5))\n* escape dollar in SponsoredMessagesResponseFingerprint parameter ([9cc05b4](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/9cc05b4aef25837b0ccc1e34979e8eb0377d04e6))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.6/patches-2.7.6.mpp",
+  "created_at": "2026-12-12T03:29:39",
+  "description": "## [2.7.7](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.7.6...v2.7.7) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* ❗Test 13.4.6 ([8b83d0c](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/8b83d0c9cafbb7016f06ceae5e5d7b0f6a54035d))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.7.7/patches-2.7.7.mpp",
   "signature_download_url": "",
-  "version": "2.7.6",
+  "version": "2.7.7",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
