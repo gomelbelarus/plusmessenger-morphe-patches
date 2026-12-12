@@ -119,7 +119,7 @@ internal object SponsoredMessagesResponseFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(
         "Lorg/telegram/tgnet/TLObject;",
-        "Lorg/telegram/tgnet/TLRPC\\$TL_error;",
+        "Lorg/telegram/tgnet/TLRPC\$TL_error;",
     ),
     filters = listOf(
         fieldAccess(
