@@ -109,15 +109,18 @@ internal object GetPromoDataFingerprint : Fingerprint(
     ),
 )
 
-// ek8.run(TLObject, TL_error) — обработчик ответа TL_messages_sponsoredMessages.
+// dk8.run(TLObject, TL_error) — обработчик ответа TL_messages_sponsoredMessages.
 // В stock-коде проверка messages.isEmpty() решает, показывать ли спонсорованные
 // сообщения (рекламные посты); ручная правка заменяет её на const/4 0x1 —
 // список всегда «пуст», реклама игнорируется.
 internal object SponsoredMessagesResponseFingerprint : Fingerprint(
-    definingClass = "Lcm8;",
-    name = "a",
+    definingClass = "Ldk8;",
+    name = "run",
     returnType = "V",
-    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    parameters = listOf(
+        "Lorg/telegram/tgnet/TLObject;",
+        "Lorg/telegram/tgnet/TLRPC\\$TL_error;",
+    ),
     filters = listOf(
         fieldAccess(
             definingClass = "Lorg/telegram/tgnet/TLRPC\$messages_SponsoredMessages;",
