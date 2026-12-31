@@ -6,9 +6,8 @@ package app.plus.patches.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
+import app.plus.patches.shared.AntiTtlC4Fingerprint
 import app.plus.patches.shared.AntiTtlReportFingerprint
-import app.plus.patches.shared.AntiTtlStoryOpenFingerprint
-import app.plus.patches.shared.AntiTtlStoryScrollFingerprint
 import app.plus.patches.shared.ChannelBotAdPostsFingerprint
 import app.plus.patches.shared.ProxySponsorsFingerprint
 import com.android.tools.smali.dexlib2.Opcode
@@ -19,7 +18,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 /**
  * Remove ads (новый способ для 13.5.0.0).
  *
- * Пять частей, адаптированных из инструкции MT Manager «удаление рекламы»:
+ * Четыре части, адаптированных из инструкции MT Manager «удаление рекламы»:
  * 1. Прокси-спонсоры (закреплённый канал прокси): метод X(Z)V (xp8) переписывается
  *    в return-void — прокси-спонсоры никогда не загружаются.
  * 2. Рекламные посты в каналах/ботах: в обработчике run (ol8), где читается
@@ -27,19 +26,19 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  *    const/16 0x1 — список всегда «не пуст», рекламные посты игнорируются.
  * 3. Отчёт об удалении TTL-медиа: в методе a4(JIJ)V (xp8), после posting zc4.b
  *    убирается условие отправки отчёта — вставляется return-void.
- * 4. Приватные Stories — открытие истории: метод Y (m3d) → const/4 v0, 0x0; return v0.
- * 5. Приватные Stories — пролистывание/закрытие: метод W(J)V (m3d) → return-void.
+ * 4. Anti-TTL: метод C4()Z (gh8) переписывается в const/4 v0, 0x0; return v0 —
+ *    проверка TTL-сообщений всегда возвращает false.
  *
  * Якоря перепроверены непосредственно в stock-смали Plus Messenger 13.5.0.0
  * (build 22908): xp8.X @44898, ol8.run isEmpty @1702, xp8.a4 @48599,
- * m3d.Y @2476, m3d.W @2283.
+ * gh8.C4 @24562.
  *
  * Автор: Айфона нет (4PDA).
  */
 @Suppress("unused")
 val telegramRemoveAdsPatch = bytecodePatch(
     name = "09 Remove ads",
-    description = "Удаляет рекламу и блокирует anti-TTL (новый способ для 13.5.0.0): прокси-спонсоры (xp8.X) переписываются в return-void, рекламные посты в каналах/ботах всегда игнорируются (isEmpty → const 0x1), отчёт об удалении TTL-медиа не отправляется (xp8.a4), приватные Stories не открываются/пролистываются (m3d.Y/W).",
+    description = "Удаляет рекламу и блокирует anti-TTL (новый способ для 13.5.0.0): прокси-спонсоры (xp8.X) переписываются в return-void, рекламные посты в каналах/ботах всегда игнорируются (isEmpty → const 0x1), отчёт об удалении TTL-медиа не отправляется (xp8.a4), anti-TTL-проверка (gh8.C4) всегда возвращает false.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
@@ -109,17 +108,11 @@ val telegramRemoveAdsPatch = bytecodePatch(
             ttlMethod.addInstructions(zc4Index + 1, "return-void")
         }
 
-        // ─── 4. Приватные Stories — открытие истории: m3d.Y → return 0 ────
+        // ─── 4. Anti-TTL: gh8.C4()Z → const/4 v0, 0x0; return v0 ─────────
+        // Проверка TTL-сообщений всегда возвращает false — anti-TTL подавлен.
         runCatching {
-            AntiTtlStoryOpenFingerprint.methodOrNull?.apply {
+            AntiTtlC4Fingerprint.methodOrNull?.apply {
                 addInstructions(0, "const/4 v0, 0x0\nreturn v0")
-            }
-        }
-
-        // ─── 5. Приватные Stories — пролистывание/закрытие: m3d.W → return-void
-        runCatching {
-            AntiTtlStoryScrollFingerprint.methodOrNull?.apply {
-                addInstructions(0, "return-void")
             }
         }
     }

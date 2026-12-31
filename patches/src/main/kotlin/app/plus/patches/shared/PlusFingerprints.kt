@@ -111,31 +111,20 @@ internal object AntiTtlReportFingerprint : Fingerprint(
     ),
 )
 
-// Lm3d.Y(...)Z — приватные Stories: открытие конкретной истории.
-// Переводится в const/4 v0, 0x0; return v0 — история «не найдена».
-internal object AntiTtlStoryOpenFingerprint : Fingerprint(
-    definingClass = "Lm3d;",
-    name = "Y",
+// Lgh8.C4()Z — anti-TTL проверка TTL-сообщений.
+// В новой версии мода метод полностью переписан в
+// iget-object v0, p0, Lgh8;->k:...; const/4 v0, 0x0; return v0 —
+// анти-TTL подавлен: C4 всегда возвращает false.
+internal object AntiTtlC4Fingerprint : Fingerprint(
+    definingClass = "Lgh8;",
+    name = "C4",
     returnType = "Z",
-    parameters = listOf(
-        "Lcae;",
-        "Lorg/telegram/tgnet/tl/TL_stories\$StoryItem;",
-        "Z",
-    ),
     filters = listOf(
-        string("Ls2g;"),
-    ),
-)
-
-// Lm3d.W(J)V — приватные Stories: пролистывание / закрытие.
-// Переводится в return-void.
-internal object AntiTtlStoryScrollFingerprint : Fingerprint(
-    definingClass = "Lm3d;",
-    name = "W",
-    returnType = "V",
-    parameters = listOf("J"),
-    filters = listOf(
-        string("Ls2g;"),
+        fieldAccess(
+            definingClass = "Lgh8;",
+            name = "k",
+            type = "Lorg/telegram/tgnet/TLRPC\$Message;",
+        ),
     ),
 )
 
