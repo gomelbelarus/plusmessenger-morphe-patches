@@ -1,4 +1,4 @@
-<h1 align="center">🧩 Plus Messenger — Morphe Patches</h1>
+<h1 align="center">🧩 Plus Messenger - Morphe Patches</h1>
 
 <p align="center"><strong>Набор патчей для <a href="https://morphe.software">Morphe</a> для приложения Plus Messenger.</strong></p>
 
@@ -33,9 +33,7 @@
 Сначала **скачайте и установите Morphe Manager** — это приложение, в котором будут
 применяться патчи:
 
-- Скачайте Morphe Manager с [morphe.software](https://morphe.software) (или из
-  [Google Play](https://play.google.com/store/apps/details?id=app.morphe.patcher)
-  / F-Droid) и установите на устройство.
+- Скачайте Morphe Manager с [morphe.software](https://morphe.software) и установите на устройство.
 - Запустите Morphe Manager и разрешите ему доступ к хранилищу патчей.
 
 После этого добавьте этот репозиторий как источник патчей. Нажмите кнопку
@@ -55,29 +53,5 @@ Morphe Manager сам скачивает последний релиз (`patches
 Новые релизы собираются автоматически через GitHub Actions (`release.yml`) при каждом коммите
 `feat:` или `fix:` в ветку `main`.
 
-## 🩹 Patches list
 
-<!-- PATCHES_START -->
-> **[v2.9.2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v2.9.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-| # | App | Patches | Version | Package |
-|---|---|---|---|---|
-| 1 | [**Plus Messenger**](PATCHES.md#plus-messenger-orgtelegramplus) | 12 | `13.5.0.0` | [`org.telegram.plus`](https://play.google.com/store/apps/details?id=org.telegram.plus) |
-<!-- PATCHES_END -->
-
-## 🛠 Building the `.mpp`
-
-Нужны JDK 21+ и GitHub-токен (classic PAT с правом `read:packages`), потому что плагин Morphe
-лежит в GitHub Packages.
-
-1. Добавьте в `~/.gradle/gradle.properties`:
-   ```properties
-   gpr.user=ВАШ_GITHUB_ЛОГИН
-   gpr.key=ghp_ВАШ_ТОКЕН
-   ```
-   Можно вместо этого задать переменные окружения `GITHUB_ACTOR` / `GITHUB_TOKEN`.
-2. Соберите:
-   ```bash
-   ./gradlew buildAndroid generatePatchesList
-   ```
-3. Готовый файл: `patches/build/libs/patches-*.mpp`.
