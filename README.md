@@ -26,15 +26,7 @@
 ## ❓ About
 
 Набор патчей для **Plus Messenger** (`org.telegram.plus`) под Morphe
-(morphe-patcher 2.8.2, gradle-плагин `app.morphe.patches` 2.1.2). База — **Plus Messenger 13.4.4.0**.
 
-Состоит из **12 патчей**: 6 переориентировано на якоря сборки 13.4.4.0,
-ещё 4 — очистные, созданные с нуля, и 2 новых — имя приложения и язык.
-Все места в коде находятся
-**фингерпринтами** (по TL-классам, строкам и сигнатурам), а не по обфусцированным именам
-вроде `co8`/`qq8`, поэтому патчи переживут обновления при небольших изменениях кода.
-
-**Автор:** Айфона нет · [профиль на 4PDA](https://4pda.to/forum/index.php?showuser=1696789) · Telegram: [@DroidModded](https://t.me/DroidModded)
 
 ## 🚀 How to use
 
@@ -63,11 +55,6 @@ Morphe Manager сам скачивает последний релиз (`patches
 Новые релизы собираются автоматически через GitHub Actions (`release.yml`) при каждом коммите
 `feat:` или `fix:` в ветку `main`.
 
-### 🔏 Подпись релизов
-
-Каждый релиз `patches-*.mpp` подписан ключом Ed25519. Публичный ключ — [`morphe-signing.pub`](morphe-signing.pub):
-`EeRy3tCmVvdonSS3DHyNDkPV4lTJpCkCbk4AZdfGKSVj0=`. Morphe Manager откажется устанавливать подменённый или изменённый файл.
-
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
@@ -94,40 +81,3 @@ Morphe Manager сам скачивает последний релиз (`patches
    ./gradlew buildAndroid generatePatchesList
    ```
 3. Готовый файл: `patches/build/libs/patches-*.mpp`.
-
-## 📲 Applying
-
-* **Morphe Manager:** «Источники патчей» → добавить локальный файл `.mpp` → выбрать APK
-  Plus Messenger → включить нужные патчи → Patch.
-* **Morphe CLI:**
-  ```bash
-  java -jar morphe-desktop-all.jar patch -p patches-*.mpp plus-messenger.apk
-  ```
-
-Все патчи включены по умолчанию, и любой можно выключить отдельно.
-
-## 🧩 Helper dex
-
-`patches/src/main/resources/extensions/plus-helpers.dex` собран из
-`patches/src/main/smali/AntiDeleteHelper.smali` (дословно из txt EgorKon, с серым фоном в
-`colorDeleted`) и `SecureHelper.smali`. Чтобы пересобрать его после правок:
-```bash
-java -cp morphe-desktop-all.jar com.android.tools.smali.smali.Main assemble \
-  -o plus-helpers.dex AntiDeleteHelper.smali SecureHelper.smali
-```
-
-## ⚠️ Known issues
-
-* Если после обновления Plus Messenger патч падает с `PatchException` или с ошибкой фингерпринта,
-  значит, код в этом месте изменился. Пришлите новый smali — поправлю.
-* Проверено: Plus Messenger **13.4.4.0**, пакет `org.telegram.plus`.
-  Применились все **12 патчей**, а изменения в dex, манифесте и ресурсах сверены вручную.
-* Патчи **Clean AndroidManifest**, **Replace resources**, **Compress graphics** и
-  **Clean resources** — очистные и идут в конце списка.
-* «Clean resources»: без `okhttp3/publicsuffixes.gz` не работает разбор cookie в okhttp
-  (приложение cookie не использует), а без `car-app-api.level` может не работать Android Auto.
-  `assets/dexopt/` (baseline-профиль) новые версии патчера Morphe создают заново для пропатченных
-  dex уже после всех патчей, поэтому в таких сборках он может остаться. Это ускоряет первый
-  запуск и не мешает работе.
-* Пропатченный APK подписывается ключом `plus-signing.keystore`. Для обновлений подписывайте
-  тем же ключом, иначе придётся снова удалять приложение.
