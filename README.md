@@ -1,4 +1,4 @@
-<h1 align="center">🧩 Plus Messenger — Morphe Patches by «Айфона нет»</h1>
+<h1 align="center">🧩 Plus Messenger — Morphe Patches</h1>
 
 <p align="center"><strong>Набор патчей для <a href="https://morphe.software">Morphe</a> для приложения Plus Messenger.</strong></p>
 
