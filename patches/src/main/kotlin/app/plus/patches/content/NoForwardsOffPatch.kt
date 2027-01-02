@@ -44,11 +44,12 @@ val noForwardsOffPatch = bytecodePatch(
     execute {
         // Ровно 4 поля, которые переписывает мод.
         val dollar = '$'
+        // dexlib2 FieldReference.definingClass всегда возвращает тип со semikolon в конце.
         val targetFields = setOf(
-            "Lorg/telegram/tgnet/TLRPC" + dollar + "Message",
-            "Lorg/telegram/tgnet/tl/TL_stories" + dollar + "StoryItem",
-            "Lorg/telegram/tgnet/TLRPC" + dollar + "TL_messages_sendMedia",
-            "Lorg/telegram/tgnet/TLRPC" + dollar + "TL_messages_sendMessage",
+            "Lorg/telegram/tgnet/TLRPC" + dollar + "Message;",
+            "Lorg/telegram/tgnet/tl/TL_stories" + dollar + "StoryItem;",
+            "Lorg/telegram/tgnet/TLRPC" + dollar + "TL_messages_sendMedia;",
+            "Lorg/telegram/tgnet/TLRPC" + dollar + "TL_messages_sendMessage;",
         )
 
         val count = forEachMethodMatching(
