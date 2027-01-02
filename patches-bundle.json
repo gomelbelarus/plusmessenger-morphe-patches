@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T23:31:09",
-  "description": "## [2.9.1](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.9.0...v2.9.1) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* ❗Test 13.5.0.0 build 22908 ([f19f64e](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/f19f64e8332862964acd6a2c696b483ec63caac8))",
-  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.9.1/patches-2.9.1.mpp",
+  "created_at": "2027-01-02T09:50:08",
+  "description": "## [2.9.2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.9.1...v2.9.2) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* no-forwards off definingClass semicolon match ([05a7680](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/05a768060fda93c67ecbb63eb6b17962f3f63541))",
+  "download_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/download/v2.9.2/patches-2.9.2.mpp",
   "signature_download_url": "",
-  "version": "2.9.1",
+  "version": "2.9.2",
   "public_key": "EeRy3tCmVvdonSS3DHyNDkPV4lTJpCbk4AZdfGKSVj0="
 }
