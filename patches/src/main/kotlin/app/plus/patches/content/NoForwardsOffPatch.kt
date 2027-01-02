@@ -86,7 +86,7 @@ val noForwardsOffPatch = bytecodePatch(
                 val iget = instructions.elementAt(index) as OneRegisterInstruction
                 val reg = iget.registerA
                 try {
-                    method.addInstructions(index + 1, "const/4 $reg, 0x0")
+                    method.addInstructions(index + 1, "const/4 v$reg, 0x0")
                     inserted++
                 } catch (e: Exception) {
                     // Один метод не собрал smali — пропускаем, чтобы не срывала весь патч.
